@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Signal — Transmission №035</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   THE SIGNAL — "TRANSMISSION" WEEKLY DESIGN SYSTEM
+   ----------------------------------------------------------------------------
+   The single token layer + every component the weekly issue uses. This is the
+   ONLY stylesheet a weekly loads — it is fully self-contained. No @imports, no
+   per-section palette tokens, no holiday/special (.sp-* / .hol-*) rules.
+
+   PALETTE (light / default)
+     --paper   #F5F0E6  warm paper ground        --signal #FF3B2F  vermilion accent
+     --paper-2 #EFE8D9  second paper stock       --blue   #243F5C  signal blue
+     --ink     #16151A  primary body ink         --muted  #8A8578  pencil grey
+     --ink-2   #2C2A30  secondary body ink       --hair   #DDD5C3  hairline
+
+   FONTS (loaded via <link> in the head template — NOT imported here)
+     Instrument Serif · Newsreader · JetBrains Mono
+
+   DARK VARIANT
+     A warm-night mode is appended at the bottom via
+     @media (prefers-color-scheme: dark). It overrides ONLY the token values
+     (warm charcoal ground, warm off-white text, warm-brown hairlines, lightened
+     accents) plus the desk tone behind the page — "night reading, still paper."
+     Every component reads through the tokens, so no component rules are restated.
+   ============================================================================ */
+
+  :root{
+    --paper:#F5F0E6;
+    --paper-2:#EFE8D9;
+    --ink:#16151A;
+    --ink-2:#2C2A30;
+    --signal:#FF3B2F;
+    --blue:#243F5C;
+    --muted:#8A8578;
+    --hair:#DDD5C3;
+    --measure:64ch;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--muted);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:19px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* The "printed object" — a tablet-portrait page floating on a desk tone */
+  .issue{
+    max-width:800px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 1px 0 rgba(0,0,0,.04), 0 24px 60px -24px rgba(0,0,0,.45);
+    overflow:hidden;
+  }
+
+  /* ---------- shared type ---------- */
+  .mono{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:11px;
+    font-weight:500;
+    color:var(--muted);
+  }
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;}
+
+  /* ---------- the waveform / frequency rule ---------- */
+  .wave{
+    height:26px;
+    width:100%;
+    color:var(--signal);
+    display:block;
+  }
+  .wave svg{display:block;width:100%;height:100%;}
+  .wave--blue{color:var(--blue);}
+  .wave--ink{color:var(--ink);}
+
+  /* thin frequency tick rule (repeating gradient) */
+  .tickrule{
+    height:12px;
+    background-image:repeating-linear-gradient(90deg,
+      var(--ink) 0, var(--ink) 1px,
+      transparent 1px, transparent 7px);
+    opacity:.55;
+  }
+  .hair{height:1px;background:var(--hair);border:0;margin:0;}
+
+  /* ================= COVER ================= */
+  .cover{
+    padding:26px 40px 30px;
+    position:relative;
+  }
+  .cover__top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding-bottom:12px;
+  }
+  .cover__top .mono{color:var(--ink);opacity:.75;}
+  .cover__top .price{color:var(--signal);}
+
+  .dataline{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+    padding:14px 0 6px;
+  }
+  .dataline .dot{color:var(--signal);}
+
+  .masthead{
+    font-family:"Instrument Serif",Georgia,serif;
+    font-weight:400;
+    line-height:.86;
+    letter-spacing:-.02em;
+    font-size:118px;
+    margin:2px 0 0;
+    color:var(--ink);
+  }
+  .masthead em{
+    font-style:italic;
+    color:var(--signal);
+  }
+  .masthead__sub{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-top:8px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:12px;
+  }
+  .masthead__sub .tag{
+    font-family:"Newsreader",serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--blue);
+  }
+
+  /* lead + tuner two-column area */
+  .cover__body{
+    display:grid;
+    grid-template-columns:1.55fr .95fr;
+    gap:34px;
+    margin-top:26px;
+  }
+  .lead__eyebrow{margin-bottom:14px;color:var(--signal);}
+  .lead__head{
+    font-family:"Instrument Serif",Georgia,serif;
+    font-weight:400;
+    font-size:47px;
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  .lead__head .hl{color:var(--signal);font-style:italic;}
+  .lead__stand{
+    font-style:italic;
+    color:var(--blue);
+    font-size:20px;
+    line-height:1.35;
+    margin-top:18px;
+    max-width:34ch;
+  }
+
+  /* tuner / station list of coverlines */
+  .tuner{
+    border-top:2px solid var(--ink);
+    padding-top:10px;
+  }
+  .tuner__label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:6px;
+  }
+  .station{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:12px;
+    align-items:baseline;
+    padding:9px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .station:last-child{border-bottom:0;}
+  .station .freq{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--muted);
+    padding-top:3px;
+  }
+  .station .name{
+    font-family:"Newsreader",serif;
+    font-size:18px;
+    line-height:1.24;
+    color:var(--ink);
+  }
+  .station .name b{font-weight:600;}
+  .station.on .freq{color:var(--signal);}
+  .station.on .name{color:var(--blue);}
+
+  /* oversized folio */
+  .folio{
+    position:absolute;
+    right:34px;
+    bottom:14px;
+    font-family:"Instrument Serif",Georgia,serif;
+    font-size:150px;
+    line-height:.7;
+    color:var(--signal);
+    opacity:.12;
+    letter-spacing:-.04em;
+    pointer-events:none;
+  }
+
+  /* ================= MOVEMENT DIVIDER ================= */
+  .movement{
+    padding:56px 40px 8px;
+  }
+  .movement__rule{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    border-top:2px solid var(--ink);
+    padding-top:12px;
+  }
+  .movement__no{
+    font-family:"Instrument Serif",serif;
+    font-size:40px;
+    line-height:.8;
+    color:var(--signal);
+  }
+  .movement__name{
+    font-family:"Instrument Serif",serif;
+    font-size:34px;
+    line-height:.9;
+    color:var(--ink);
+  }
+  .movement__meta{margin-left:auto;color:var(--muted);}
+
+  /* ================= SECTION SCAFFOLD ================= */
+  section{padding:0 40px;}
+  .band{
+    padding:52px 40px 0;
+  }
+  .bandhead{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .bandhead .code{color:var(--signal);}
+  .bandhead .code b{color:var(--ink);font-weight:700;}
+  .bandhead .runtime{margin-left:auto;color:var(--muted);}
+  /* accent tick — the one section marker */
+  .bandhead::before{
+    content:"";
+    width:9px;height:9px;
+    background:var(--signal);
+    display:inline-block;
+    align-self:center;
+    flex:0 0 auto;
+    transform:translateY(-1px);
+  }
+
+  /* ================= THE LETTER ================= */
+  .letter{max-width:var(--measure);margin:0 auto;padding-top:22px;padding-bottom:8px;}
+  .letter h2{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:34px;line-height:1.05;margin:0 0 4px;
+  }
+  .letter .kicker{color:var(--blue);font-style:italic;font-size:19px;margin-bottom:22px;}
+  .letter p{margin:0 0 18px;}
+  .letter p.first{text-indent:0;}
+  .letter p.first::first-letter{
+    font-family:"Instrument Serif",serif;
+    float:left;
+    font-size:82px;
+    line-height:.72;
+    padding:8px 12px 0 0;
+    color:var(--signal);
+  }
+  .letter .sig{
+    font-family:"Instrument Serif",serif;
+    font-style:italic;
+    font-size:26px;
+    color:var(--ink);
+    margin-top:26px;
+  }
+  .letter .sigline{margin-top:2px;}
+
+  /* ================= THE WEEK IN NUMBERS (ledger data panel) ================= */
+  .figures{max-width:var(--measure);margin:14px auto 0;}
+  .figures-frame{
+    border:1.5px solid var(--ink);
+    position:relative;
+    background:var(--paper-2);
+  }
+  .figures-frame::after{
+    content:""; position:absolute; inset:4px;
+    border:.75px solid var(--signal); opacity:.4; pointer-events:none;
+  }
+  .fig-caption{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase; letter-spacing:.16em;
+    font-size:11px; color:var(--muted); font-weight:500;
+    padding:12px 0 10px;
+    border-bottom:1px solid var(--hair);
+    margin:0 20px;
+  }
+  .fig-caption b{color:var(--signal);font-weight:700;}
+  .fig-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:baseline;
+    gap:16px;
+    padding:16px 20px;
+    border-bottom:1px solid var(--hair);
+  }
+  .fig-row:last-of-type{border-bottom:0;}
+  .fig-label .k{
+    font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase; letter-spacing:.1em;
+    font-size:12px; color:var(--blue); font-weight:500;
+    display:block;
+  }
+  .fig-label .d{
+    font-style:italic; color:var(--muted); font-size:15px;
+  }
+  .fig-val{
+    font-family:"Instrument Serif",serif;
+    font-size:52px;
+    line-height:.82;
+    text-align:right;
+    letter-spacing:-.01em;
+    white-space:nowrap;
+    color:var(--ink);
+  }
+  .fig-val small{
+    font-size:20px;
+    font-style:italic;
+    font-family:"Newsreader",serif;
+    color:var(--muted);
+    margin-left:3px;
+  }
+  .fig-val .win{color:var(--signal);}
+  .fig-foot{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase;letter-spacing:.12em;
+    color:var(--muted);
+    font-size:10.5px;
+    padding:12px 20px 14px;
+    border-top:1px solid var(--hair);
+  }
+
+  /* ================= CAUGHT UP ================= */
+  .caughtup{padding-top:20px;}
+  .digest{
+    max-width:var(--measure);
+    margin:14px auto 0;
+    list-style:none;
+    padding:0;
+    counter-reset:d;
+  }
+  .digest li{
+    counter-increment:d;
+    display:grid;
+    grid-template-columns:38px 1fr;
+    gap:16px;
+    align-items:baseline;
+    padding:13px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .digest li:first-child{border-top:1px solid var(--ink);}
+  .digest li::before{
+    content:counter(d,decimal-leading-zero);
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+    color:var(--signal);
+    letter-spacing:.05em;
+    padding-top:4px;
+  }
+  .digest li p{margin:0;font-size:18px;line-height:1.4;}
+  .digest li b{font-weight:600;color:var(--blue);}
+
+  /* ================= THE LONG READ ================= */
+  .longread{padding-top:24px;padding-bottom:8px;}
+  .lr-title{
+    max-width:var(--measure);
+    margin:6px auto 0;
+  }
+  .lr-title h2{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:58px;line-height:1.0;letter-spacing:-.015em;
+    margin:14px 0 0;
+  }
+  .lr-title h2 em{font-style:italic;color:var(--signal);}
+  .lr-title .stand{
+    font-style:italic;color:var(--blue);
+    font-size:23px;line-height:1.34;
+    margin:20px 0 0;max-width:44ch;
+  }
+  .lr-title .byline{
+    margin-top:20px;color:var(--muted);
+  }
+  .lr-body{
+    max-width:var(--measure);
+    margin:0 auto;
+    font-size:20px;
+    line-height:1.72;
+  }
+  .lr-body p{margin:0 0 22px;}
+  .lr-body p.first{text-indent:0;}
+  .lr-body p.first::first-letter{
+    font-family:"Instrument Serif",serif;
+    float:left;
+    font-size:96px;
+    line-height:.68;
+    padding:10px 14px 0 0;
+    color:var(--signal);
+  }
+  .lr-body p + p{text-indent:1.4em;}
+  .lr-body p.first, .lr-body p.noindent{text-indent:0;}
+
+  .pullquote{
+    margin:34px 0;
+    padding:6px 0 6px 26px;
+    border-left:3px solid var(--signal);
+    font-family:"Instrument Serif",serif;
+    font-size:34px;
+    line-height:1.14;
+    color:var(--blue);
+    text-indent:0;
+  }
+  .pullquote .attr{
+    display:block;
+    font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase;letter-spacing:.14em;
+    font-size:11px;color:var(--muted);
+    margin-top:14px;
+  }
+
+  /* captioned image — real <img> or the drawn placeholder box */
+  .plate-img{
+    max-width:var(--measure);
+    margin:38px auto;
+  }
+  .plate-img img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1px solid var(--hair);
+    background:var(--paper-2);
+  }
+  /* a wider "plate" for a section-opening lead image */
+  .plate-img.lead{ margin:8px auto 26px; }
+  .plate-box{
+    aspect-ratio:16/9;
+    border:1px solid var(--hair);
+    background:
+      repeating-linear-gradient(135deg, transparent 0, transparent 13px, rgba(36,63,92,.06) 13px, rgba(36,63,92,.06) 14px),
+      var(--paper-2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .plate-box::after{
+    content:"";
+    position:absolute;inset:8px;
+    border:1px dashed var(--hair);
+    pointer-events:none;
+  }
+  .plate-box .glyph{
+    font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase;letter-spacing:.2em;
+    font-size:11px;color:var(--muted);
+  }
+  .plate-cap{
+    display:flex;gap:12px;align-items:baseline;
+    margin-top:10px;
+  }
+  .plate-cap .fig{color:var(--signal);flex:0 0 auto;}
+  .plate-cap .txt{font-style:italic;color:var(--muted);font-size:15px;line-height:1.35;}
+  .plate-cap .credit{
+    font-family:"JetBrains Mono",monospace;
+    text-transform:uppercase;letter-spacing:.1em;
+    font-size:10px;color:var(--muted);font-style:normal;
+    display:block;margin-top:4px;
+  }
+
+  /* case-against aside — a warm planner note, ground-disciplined */
+  .aside-note{
+    max-width:var(--measure);
+    margin:34px auto;
+    background:var(--paper-2);
+    border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--hair);
+    padding:18px 22px 20px;
+  }
+  .aside-note .lbl{
+    display:flex;gap:10px;align-items:baseline;
+    color:var(--signal);margin-bottom:10px;
+  }
+  .aside-note .lbl b{color:var(--ink);}
+  .aside-note h4{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:25px;line-height:1.08;margin:0 0 8px;
+  }
+  .aside-note p{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);}
+
+  /* ================= THE ROUNDS — compact rhythm ================= */
+  .round{padding-top:20px;padding-bottom:4px;}
+  .round .lead{
+    max-width:var(--measure);
+    margin:12px auto 22px;
+    font-size:19px;
+  }
+  .round .lead .drop{color:var(--signal);font-weight:600;}
+
+  /* two-column score grid (touchline) */
+  .scores{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--hair);
+    border:1px solid var(--hair);
+    max-width:var(--measure);
+    margin:0 auto;
+  }
+  .score{
+    background:var(--paper);
+    padding:20px 22px 22px;
+  }
+  .score.wide{grid-column:1 / -1;}
+  .score .tag{color:var(--signal);margin-bottom:10px;display:block;}
+  .score h3{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:27px;line-height:1.04;margin:0 0 8px;
+  }
+  .score.wide h3{font-size:33px;}
+  .score p{margin:0;font-size:17px;line-height:1.42;color:var(--ink-2);}
+  .score .num{color:var(--blue);font-weight:600;}
+
+  /* items list — brisk scannable rows for rounds */
+  .items{
+    max-width:var(--measure);
+    margin:6px auto 0;
+    list-style:none;padding:0;
+  }
+  .items li{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:16px;
+    align-items:baseline;
+    padding:14px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .items li:first-child{border-top:1px solid var(--ink);}
+  .items .freq{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:.06em;
+    color:var(--signal);padding-top:5px;
+    white-space:nowrap;
+  }
+  .items h3{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:24px;line-height:1.06;margin:0 0 4px;
+  }
+  .items p{margin:0;font-size:16.5px;line-height:1.44;color:var(--ink-2);}
+  .items p b{color:var(--blue);font-weight:600;}
+
+  /* section with a side rail (screen & sound / bookmark) */
+  .with-rail{
+    max-width:var(--measure);
+    margin:6px auto 0;
+    display:grid;
+    grid-template-columns:1.5fr .9fr;
+    gap:30px;
+    align-items:start;
+  }
+  .rail{
+    border-top:2px solid var(--ink);
+    padding-top:10px;
+  }
+  .rail__label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:10px;
+  }
+  .rail__label .t{color:var(--signal);}
+  .rail-item{
+    padding:10px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .rail-item:last-child{border-bottom:0;}
+  .rail-item .when{
+    font-family:"JetBrains Mono",monospace;
+    font-size:10.5px;letter-spacing:.1em;
+    color:var(--blue);text-transform:uppercase;
+    display:block;margin-bottom:3px;
+  }
+  .rail-item .what{
+    font-family:"Newsreader",serif;
+    font-size:17px;line-height:1.24;
+  }
+  .rail-item .what b{font-weight:600;}
+  .rail-item .what i{font-style:italic;color:var(--muted);font-size:14.5px;display:block;margin-top:1px;}
+
+  /* bookmark picks */
+  .picks{list-style:none;padding:0;margin:6px 0 0;}
+  /* spine · jacket · copy on ONE row (three columns) so the tall cover never
+     strands the copy onto a second row with a blank column beside it. */
+  .picks li{
+    display:grid;
+    grid-template-columns:8px 205px 1fr;
+    gap:22px;
+    padding:26px 0;
+    border-bottom:1px solid var(--hair);
+    align-items:start;
+  }
+  .picks li:first-child{border-top:1px solid var(--ink);}
+  .picks .spine{
+    width:8px;align-self:stretch;
+    background:var(--blue);
+    min-height:52px;
+  }
+  .picks .jacket{display:block;}
+  .picks .jacket img{
+    display:block;width:100%;height:auto;
+    box-shadow:0 8px 20px -10px rgba(0,0,0,.55);
+  }
+  .picks li:nth-child(2) .spine{background:var(--signal);}
+  .picks li:nth-child(3) .spine{background:var(--muted);}
+  .picks h3{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:23px;line-height:1.05;margin:0 0 2px;
+  }
+  .picks .meta{color:var(--muted);font-style:italic;font-size:14.5px;margin-bottom:5px;}
+  .picks p{margin:0;font-size:16.5px;line-height:1.42;color:var(--ink-2);}
+
+  /* ================= THE DESK — service columns w/ planner pins ================= */
+  .desk{
+    max-width:var(--measure);
+    margin:8px auto 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+  }
+  .deskcol h3{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:27px;line-height:1.04;margin:0 0 4px;
+    border-top:2px solid var(--ink);padding-top:12px;
+  }
+  .deskcol .sub{color:var(--signal);margin-bottom:12px;display:block;}
+  .deskcol p{margin:0 0 14px;font-size:17px;line-height:1.5;}
+  .deskcol p b{color:var(--blue);font-weight:600;}
+
+  /* the shared planner-note device: "Do This Week" pin */
+  .pin{
+    background:var(--paper-2);
+    border-left:3px solid var(--signal);
+    padding:13px 16px 15px;
+    margin-top:6px;
+  }
+  .pin .pinlbl{
+    display:flex;gap:8px;align-items:center;
+    color:var(--signal);margin-bottom:6px;
+  }
+  .pin .pinlbl::before{
+    content:"";width:7px;height:7px;background:var(--signal);
+    display:inline-block;transform:rotate(45deg);
+  }
+  .pin .pinlbl b{color:var(--ink);}
+  .pin .act{
+    font-family:"Newsreader",serif;
+    font-size:18px;line-height:1.32;font-weight:600;
+    color:var(--ink);margin:0 0 5px;
+  }
+  .pin .why{margin:0;font-size:15px;line-height:1.4;font-style:italic;color:var(--muted);}
+
+  /* ================= THE THREADS ================= */
+  .threads{max-width:var(--measure);margin:14px auto 0;}
+  .thread{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid var(--hair);
+    align-items:baseline;
+  }
+  .thread:first-child{border-top:1px solid var(--ink);}
+  .thread .ep{
+    font-family:"JetBrains Mono",monospace;
+    font-size:10.5px;letter-spacing:.08em;
+    color:var(--signal);text-transform:uppercase;
+    padding-top:5px;white-space:nowrap;
+  }
+  .thread h3{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:24px;line-height:1.06;margin:0 0 4px;
+  }
+  .thread .prev{
+    font-style:italic;color:var(--muted);font-size:15px;
+    margin:0 0 6px;
+  }
+  .thread p{margin:0;font-size:16.5px;line-height:1.44;color:var(--ink-2);}
+  .thread p b{color:var(--blue);font-weight:600;}
+
+  /* ================= RABBIT HOLE ================= */
+  .rabbit{
+    max-width:var(--measure);
+    margin:16px auto 0;
+    background:var(--paper-2);
+    border:1.5px solid var(--ink);
+    position:relative;
+    padding:26px 28px 28px;
+  }
+  .rabbit::after{
+    content:"";position:absolute;inset:5px;
+    border:.75px solid var(--signal);opacity:.35;pointer-events:none;
+  }
+  .rabbit .lbl{color:var(--signal);margin-bottom:14px;display:block;}
+  .rabbit .chain{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:16px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .rabbit .node .cap{color:var(--muted);display:block;margin-bottom:4px;}
+  .rabbit .node .nm{
+    font-family:"Instrument Serif",serif;font-size:26px;line-height:1.02;
+  }
+  .rabbit .arrow{
+    font-family:"Instrument Serif",serif;font-style:italic;
+    color:var(--signal);font-size:30px;line-height:1;
+  }
+  .rabbit p{margin:0;font-size:18px;line-height:1.56;}
+  .rabbit p em{font-style:italic;color:var(--blue);}
+
+  /* ================= ON THE RADAR ================= */
+  .radar{max-width:var(--measure);margin:14px auto 0;list-style:none;padding:0;}
+  .radar li{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:18px;
+    padding:13px 0;
+    border-bottom:1px solid var(--hair);
+    align-items:baseline;
+  }
+  .radar li:first-child{border-top:1px solid var(--ink);}
+  .radar .date{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:.06em;color:var(--signal);
+  }
+  .radar .ev{font-size:17px;line-height:1.34;}
+  .radar .ev b{color:var(--blue);font-weight:600;}
+
+  /* closing "do this week" — the strongest single pin */
+  .closepin{
+    max-width:var(--measure);
+    margin:20px auto 0;
+    background:var(--paper-2);
+    border-top:3px solid var(--signal);
+    border-bottom:1px solid var(--hair);
+    padding:22px 26px 24px;
+  }
+  .closepin .pinlbl{display:flex;gap:10px;align-items:baseline;color:var(--signal);margin-bottom:10px;}
+  .closepin .pinlbl b{color:var(--ink);}
+  .closepin .act{
+    font-family:"Instrument Serif",serif;font-size:32px;line-height:1.08;
+    margin:0 0 8px;color:var(--ink);
+  }
+  .closepin .why{margin:0;font-size:17px;line-height:1.46;font-style:italic;color:var(--muted);}
+
+  /* ================= COLOPHON ================= */
+  .endnumbers{
+    max-width:var(--measure);
+    margin:20px auto 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;background:var(--hair);border:1px solid var(--hair);
+  }
+  .endnumbers .cell{
+    background:var(--paper);padding:16px 18px;
+  }
+  .endnumbers .cell .k{color:var(--muted);display:block;margin-bottom:4px;}
+  .endnumbers .cell .v{
+    font-family:"Instrument Serif",serif;font-size:30px;line-height:1;color:var(--ink);
+  }
+  .endnumbers .cell .v em{color:var(--signal);font-style:italic;}
+
+  .colophon{
+    padding:26px 40px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:2px solid var(--ink);
+    margin-top:32px;
+  }
+  .colophon .serif{font-size:30px;}
+  .colophon .serif em{font-style:italic;color:var(--signal);}
+  .signoff-line{
+    padding:6px 40px 44px;
+    text-align:center;
+  }
+  .signoff-line .big{
+    font-family:"Instrument Serif",serif;
+    font-size:30px;line-height:1.16;
+    color:var(--ink);
+    max-width:30ch;margin:14px auto 0;
+  }
+  .signoff-line .big em{font-style:italic;color:var(--signal);}
+  .signoff-line .stamp{margin-top:16px;color:var(--muted);}
+
+  /* ---- portrait tablet niceties ---- */
+  @media (max-width:640px){
+    .cover{padding:22px 24px 26px;}
+    .masthead{font-size:78px;}
+    .cover__body{grid-template-columns:1fr;gap:26px;}
+    .lead__head{font-size:38px;}
+    section{padding:0 24px;}
+    .band{padding:44px 24px 0;}
+    .movement{padding:48px 24px 8px;}
+    .colophon,.signoff-line{padding-left:24px;padding-right:24px;}
+    .scores{grid-template-columns:1fr;}
+    .score.wide{grid-column:auto;}
+    .folio{font-size:110px;}
+    .lr-title h2{font-size:44px;}
+    .with-rail,.desk{grid-template-columns:1fr;gap:26px;}
+    .rabbit .chain{grid-template-columns:1fr;gap:8px;text-align:center;}
+    .rabbit .arrow{transform:rotate(90deg);}
+    .endnumbers{grid-template-columns:1fr;}
+    .radar li{grid-template-columns:1fr;gap:2px;}
+    .picks li{grid-template-columns:6px 108px 1fr;gap:14px;}
+  }
+
+  /* ============================================================================
+     WARM-NIGHT DARK VARIANT
+     ----------------------------------------------------------------------------
+     "Night reading, still paper." Overrides ONLY the token values plus the desk
+     tone behind the page. Every component reads through the tokens above, so no
+     component rule is restated here. Warm charcoal ground (never cold/black),
+     warm off-white text, warm-brown hairlines, accents lightened for the ground.
+     ============================================================================ */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1A1613;    /* warm charcoal ground */
+      --paper-2:#221D18;  /* slightly lifted second stock */
+      --ink:#ECE4D4;      /* warm off-white primary text */
+      --ink-2:#C9C1B2;    /* muted warm secondary text */
+      --signal:#FF5A47;   /* vermilion, lightened for dark ground */
+      --blue:#93B4D6;     /* signal-blue lightened to read on charcoal */
+      --muted:#9A9484;    /* pencil grey, nudged lighter */
+      --hair:#3A3227;     /* warm-brown hairline */
+    }
+    /* the desk tone behind the floating page (light mode keeps var(--muted)) */
+    body{background:#0F0D0B;}
+    /* soften the drop shadow so it reads as depth, not a black halo, on charcoal */
+    .issue{box-shadow:0 1px 0 rgba(0,0,0,.20), 0 24px 60px -24px rgba(0,0,0,.70);}
+  }
+
+/* ============================================================================
+   WEEKLY · COVERAGE-REBUILD COMPONENTS (core)                 WP-3, 2026-07-26
+   The SPEC §3.4 markup contracts that must style with or without the mx
+   furniture layer. The mx-only variants (results ledger, demoted-lead ledger,
+   polymorphic .mx-scorecard) are in weekly-mx/11-mx-coverage-rebuild.css.
+   Rationale for every rule: weekly.json § structural_hooks + EVIDENCE/WP-3.md.
+   Identity: no font, no colour, no new token — only the eight Transmission
+   tokens, so the warm-night variant needs no restatement. No .sp-* / .hol-*.
+   ============================================================================ */
+
+  /* ---------- Long Read vintage stamp (§3.4, defect A) ----------
+     An evergreen anchor declares itself above the headline. Ruled mono band —
+     the same "stamped on the paper" gesture as .bandhead, so it reads as
+     furniture, not as a sentence the Editor wrote. Signal-BLUE, not vermilion:
+     vermilion is the one accent and the kicker directly above already spends it.
+     A news anchor emits no .lr-vintage, so there is nothing to style. */
+  .lr-title .lr-vintage{
+    margin:12px 0 0;
+    padding:7px 0 8px;
+    border-top:1px solid var(--hair);
+    border-bottom:1px solid var(--hair);
+    color:var(--blue);
+    letter-spacing:.14em;
+    line-height:1.55;
+  }
+  .lr-title .lr-vintage + h2{ margin-top:18px; }   /* give the headline its air back */
+
+  /* ---------- resolved loops (§3.4, defect D) ----------
+     data-resolves-loop marks a carried-forward result being CLOSED this week.
+     Blue spine = the continuity cue, so a closure reads the same wherever it
+     lands. Core components only; the .mx-ledger row form is in the mx layer. */
+  .items > li[data-resolves-loop],
+  .digest > li[data-resolves-loop],
+  .threads [data-resolves-loop]{
+    box-shadow:inset 2px 0 0 var(--blue);
+    padding-left:14px;
+  }
+  .score[data-resolves-loop]{
+    border-left:2px solid var(--blue);
+    padding-left:14px;
+  }
+  [data-resolves-loop] .num{ color:var(--blue); }
+
+  @media (max-width:640px){
+    .lr-title .lr-vintage{ letter-spacing:.1em; line-height:1.6; }
+    .items > li[data-resolves-loop],
+    .digest > li[data-resolves-loop],
+    .threads [data-resolves-loop],
+    .score[data-resolves-loop]{ padding-left:10px; }
+  }
+
+/* ============================================================
+   MX SKIN · skin-transmission.css                    (L1, WP-3)
+   Alias block ONLY: maps the weekly's EXISTING Transmission
+   tokens (assets/css/weekly/00-transmission.css) onto the mx
+   contract so core furniture can drop into a weekly without
+   restyling it (Law 11 / WP-8). Loads AFTER the weekly bundle;
+   the weekly's own CSS stays byte-identical. No components, no
+   :not(), no new colours — every value is a weekly token or a
+   direct derivative.  ACTIVATION: <body … data-skin="transmission">
+   ============================================================ */
+body[data-skin="transmission"] {
+  --mx-paper: var(--paper);         --mx-ink: var(--ink);
+  --mx-ink-soft: var(--muted);      --mx-hair: var(--hair);
+  --mx-accent: var(--signal);       --mx-accent-ink: var(--paper);
+  --mx-accent-2: var(--blue);       --mx-accent-2-ink: var(--paper);
+  --mx-support-1: var(--blue);      --mx-support-2: var(--muted);
+  --mx-card: var(--paper-2);        --mx-card-ink: var(--ink);
+  --mx-card-window: var(--paper-2); --mx-card-edge: var(--hair);
+  --mx-quote-bg: var(--paper-2);    --mx-ghost: rgba(22, 21, 26, 0.08);
+  --mx-tape: rgba(221, 213, 195, 0.8);
+  --mx-shadow: rgba(0, 0, 0, 0.35);
+  --mx-hand-ink: var(--signal);     --mx-stamp-ink: var(--signal);
+  --mx-chrome-bg: var(--ink);       --mx-chrome-ink: var(--paper);
+  --mx-t-chunk: "Instrument Serif", Georgia, serif;   /* weekly display voice */
+  --mx-t-tall: "Instrument Serif", Georgia, serif;
+  --mx-t-script: "Instrument Serif", Georgia, serif;  /* weekly has no script voice */
+  --mx-t-hand: "Instrument Serif", Georgia, serif;
+  --mx-t-serif: "Newsreader", Georgia, serif;
+  --mx-t-mono: "JetBrains Mono", ui-monospace, monospace;
+  --mx-t-body: "Newsreader", Georgia, serif;
+  --mx-tilt: -1deg;  --mx-grain: 0.03;  --mx-measure: var(--measure, 64ch);
+  --mx-wrap: 720px;                 /* sits inside the 800px printed object */
+  --mx-micro: 0.72rem;              /* Law-8 mono micro-label floor (core 00-contract
+                                       is NOT bundled into the weekly; the components
+                                       read --mx-micro, so the alias must supply it) */
+}
+
+/* ============================================================
+   MX WEEKLY FURNITURE  ·  weekly-mx/10-mx-weekly.css        (WP-8)
+   Transmission weekly's core-furniture add-on. Bundled ONLY when
+   issue_meta.design_system == "mx"; a legacy weekly never loads
+   it and renders byte-identical to before. Law 11: every value
+   resolves through the transmission alias onto the weekly's own
+   tokens, so objects arrive dressed in Transmission paper/ink/
+   signal + the three faces (Instrument Serif / Newsreader /
+   JetBrains Mono). NO display fonts (chunk/tall/script/hand all
+   alias to Instrument Serif). CURATED SUBSET of the furniture
+   core (10-ephemera/11-ledgers/14-motion/15-responsive): only
+   the five deployed components (mx-ledger fixtures · mx-ticket ·
+   mx-scorecard standings · mx-quote voices · mx-card--chart) +
+   the radio-dial signature. Neutral mx- classes; class-scoped,
+   so a band with no mx- object renders exactly as today.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   00a · FIXED-CHROME RESERVATION (Law 10 — the back pill never
+   overlaps content). The archive pill is fixed top-left; fade it
+   out once the reader scrolls past the masthead (pure CSS scroll-
+   driven animation, no JS), and reserve the top zone where scroll-
+   timeline is unsupported. Body carries data-mx-chrome="pill".
+   Extracted from core/15-responsive.css §01.
+   ------------------------------------------------------------ */
+@supports (animation-timeline: scroll()) {
+  [data-mx-chrome~="pill"] .signal-back-to-archive {
+    animation: mx-pill-recede linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 300px;
+  }
+}
+@keyframes mx-pill-recede {
+  0%   { opacity: 1; }
+  55%  { opacity: 0; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@supports not (animation-timeline: scroll()) {
+  [data-mx-chrome~="pill"] .signal-back-to-archive { opacity: 0.85; }
+}
+
+/* ------------------------------------------------------------
+   00 · SHELF + TWO-COLUMN SURFACES (un-grid scatter beside copy)
+   ------------------------------------------------------------ */
+.mx-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px 40px;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 54px 0;
+}
+.mx-shelf > * { flex: 0 1 auto; }
+.mx-shelf > *:nth-child(2n) { margin-top: 22px; }
+.mx-shelf > *:nth-child(3n) { margin-top: -8px; }
+
+.mx-twocol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: start;
+  margin: 34px 0;
+}
+.mx-twocol__aside { display: grid; gap: 26px; justify-items: center; }
+
+/* a furniture card homed inside a service column (The Desk / The Ledger):
+   fills the column measure so the tall body-text column beside it never
+   leaves a blank right stretch. Sits directly under the column's kicker as
+   the section's lead data object. */
+.deskcol .deskcol__card { width: 100%; margin: 15px 0 22px; }
+
+/* ------------------------------------------------------------
+   01 · CARD CHASSIS + CHART CARD (self-made sparkline/bar SVG)
+   scenography defaults: tilt + washi tape + drop shadow (Law 1)
+   ------------------------------------------------------------ */
+.mx-card {
+  background: var(--mx-card);
+  color: var(--mx-card-ink);
+  border: 1px solid var(--mx-card-edge);
+  box-shadow: 0 18px 30px -16px var(--mx-shadow), 0 2px 0 rgba(0, 0, 0, 0.05);
+  padding: 12px 12px 14px;
+  width: min(340px, 100%);
+  position: relative;
+  margin: 0;
+  transform: rotate(var(--mx-tilt, -1deg));
+}
+.mx-card:nth-of-type(2n) { --mx-tilt: 1.6deg; }
+.mx-card::before {
+  content: "";
+  position: absolute;
+  top: -11px; left: 50%;
+  transform: translateX(-50%) rotate(-3.5deg);
+  width: 92px; height: 22px;
+  background: var(--mx-tape);
+  border-left: 1px dashed rgba(255, 255, 255, 0.5);
+  border-right: 1px dashed rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  pointer-events: none; z-index: 3;
+}
+.mx-card:nth-of-type(2n)::before { transform: translateX(-50%) rotate(4deg); }
+.mx-card__window {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: var(--mx-card-window);
+  padding: 14px 14px 10px;
+  overflow: hidden;
+}
+.mx-card__caption {
+  font-family: var(--mx-t-hand);          /* aliases to Instrument Serif */
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.2;
+  text-align: center;
+  margin-top: 10px;
+  color: var(--mx-card-ink);
+}
+.mx-card__credit {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  display: block;
+  margin-top: 6px;
+  opacity: 0.6;
+}
+
+/* chart card — the week-in-numbers sparkline/bars, drawn in SVG */
+.mx-card--chart { width: min(420px, 100%); }
+.mx-card--chart .mx-card__window { padding: 16px 16px 12px; }
+.mx-chart { display: block; width: 100%; }
+.mx-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mx-chartline { fill: none; stroke: var(--mx-accent); stroke-width: 2.4; }
+.mx-chart__bar { fill: var(--mx-accent); }
+.mx-chart__bar--2 { fill: var(--mx-accent-2); }
+.mx-chart__base { stroke: var(--mx-hair); stroke-width: 1; }
+.mx-chart__dot { fill: var(--mx-accent-2); }
+.mx-chart__label {
+  font-family: var(--mx-t-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--mx-ink-soft);
+}
+.mx-chart__cap {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mx-accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ------------------------------------------------------------
+   02 · TICKET — perforated stub, punch holes, hard shadow
+   (the week's Do-This-Week pick, as a physical object)
+   ------------------------------------------------------------ */
+.mx-ticket {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  width: min(360px, 100%);
+  background: var(--mx-card);
+  color: var(--mx-card-ink);
+  border: 1.5px solid var(--mx-card-ink);
+  box-shadow: 5px 5px 0 var(--mx-shadow);
+  transform: rotate(var(--mx-tilt, -1.5deg));
+  position: relative;
+  margin: 0;
+}
+.mx-ticket:nth-of-type(2n) { --mx-tilt: 1.6deg; }
+.mx-ticket::before, .mx-ticket::after {
+  content: "";
+  position: absolute;
+  right: 89px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--mx-paper);
+  border: 1.5px solid var(--mx-card-ink);
+}
+.mx-ticket::before { top: -8px; }
+.mx-ticket::after  { bottom: -8px; }
+.mx-ticket__main { padding: 15px 16px 13px; }
+.mx-ticket__event {
+  display: block;
+  font-family: var(--mx-t-serif);          /* Newsreader */
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.05;
+  margin: 3px 0 8px;
+}
+.mx-ticket__meta {
+  display: block;
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mx-ink-soft);
+}
+.mx-ticket__row { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.mx-ticket__row > span:last-child { color: var(--mx-card-ink); }
+.mx-ticket__stub {
+  border-left: 2px dashed var(--mx-card-ink);
+  display: grid;
+  place-items: center;
+  padding: 10px 6px;
+  background: repeating-linear-gradient(45deg, transparent 0 6px, var(--mx-quote-bg) 6px 12px);
+}
+
+/* ------------------------------------------------------------
+   03 · STAMP / SEAL — currentColor roundel (the ticket stub)
+   ------------------------------------------------------------ */
+.mx-stamp {
+  display: inline-grid;
+  place-items: center;
+  width: 82px; height: 82px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: var(--mx-stamp-ink);              /* aliases to --signal */
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px;
+  line-height: 1.25;
+  transform: rotate(8deg);
+  position: relative;
+  background: transparent;
+}
+.mx-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+.mx-stamp b {
+  display: block;
+  font-family: var(--mx-t-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 3px 0 2px;
+}
+
+/* ------------------------------------------------------------
+   04 · QUOTE OBJECT — a named voice, never a floating italic
+   line. Attribution mandatory (Law 9).
+   ------------------------------------------------------------ */
+.mx-quote {
+  margin: 54px 0;
+  padding: 24px 24px 18px;
+  border-left: 5px solid var(--mx-accent);
+  background: var(--mx-quote-bg);
+  position: relative;
+}
+.mx-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -20px; left: 12px;
+  font-family: var(--mx-t-serif);
+  font-size: 4.6rem;
+  line-height: 1;
+  color: var(--mx-accent);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.mx-quote blockquote {
+  font-family: var(--mx-t-serif);          /* Newsreader italic */
+  font-style: italic;
+  font-size: clamp(1.14rem, 2.4vw, 1.4rem);
+  line-height: 1.42;
+  color: var(--mx-ink);
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.mx-quote figcaption {
+  margin-top: 12px;
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mx-ink-soft);
+}
+.mx-quote figcaption b { color: var(--mx-accent); font-weight: 700; }
+
+/* ------------------------------------------------------------
+   05 · FIXTURES LEDGER — sport results as a mono ledger
+   (row form; the dl form of core/11-ledgers is unused here)
+   ------------------------------------------------------------ */
+.mx-ledger {
+  --mxl-rule: var(--mx-hair);
+  border-top: 3px solid var(--mx-ink);
+  border-bottom: 1px solid var(--mxl-rule);
+  margin: 52px 0;
+}
+.mx-ledger__caption {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mx-accent);
+  padding: 10px 0 9px;
+  border-bottom: 1px solid var(--mxl-rule);
+}
+.mx-ledger__row {
+  display: grid;
+  grid-template-columns: 68px 1fr auto;
+  gap: 6px 14px;
+  padding: 11px 0 12px;
+  border-bottom: 1px dotted var(--mxl-rule);
+  align-items: baseline;
+}
+.mx-ledger__row:last-child { border-bottom: none; }
+.mx-ledger__date {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mx-ink-soft);
+}
+.mx-ledger__match { font-size: 0.98rem; line-height: 1.4; color: var(--mx-ink); }
+.mx-ledger__match b { font-weight: 700; }
+.mx-ledger__result {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mx-accent);
+  white-space: nowrap;
+}
+.mx-ledger__note {
+  grid-column: 2 / -1;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--mx-ink-soft);
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------------------
+   06 · SCORECARD — standings on card stock (a table dressed as
+   an object). Cells wrap at word boundaries (never truncate).
+   ------------------------------------------------------------ */
+.mx-scorecard {
+  width: min(320px, 100%);
+  background: var(--mx-card);
+  color: var(--mx-card-ink);
+  border: 1.5px solid var(--mx-card-ink);
+  box-shadow: 5px 5px 0 var(--mx-shadow);
+  transform: rotate(var(--mx-tilt, 1.2deg));
+  padding: 14px 16px 12px;
+  margin: 0;
+}
+.mx-scorecard:nth-of-type(2n) { --mx-tilt: -1.4deg; }
+.mx-scorecard__title {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mx-accent);
+  border-bottom: 2px solid var(--mx-card-ink);
+  padding-bottom: 8px;
+  margin: 0 0 2px;
+}
+.mx-scorecard table { width: 100%; border-collapse: collapse; }
+.mx-scorecard td, .mx-scorecard th {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  text-align: left;
+  padding: 8px 16px 7px 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--mx-card-ink) 38%, transparent);
+  color: var(--mx-card-ink);
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+.mx-scorecard tr:last-child td { border-bottom: none; }
+.mx-scorecard__pos { width: 26px; font-weight: 700; color: var(--mx-ink-soft); }
+.mx-scorecard__gap { text-align: right; font-weight: 700; white-space: nowrap; }
+.mx-scorecard tr.is-lead td { font-weight: 700; }
+.mx-scorecard tr.is-lead .mx-scorecard__gap { color: var(--mx-accent); }
+
+/* ------------------------------------------------------------
+   07 · RADIO DIAL — the weekly's signature furniture object.
+   A tuning scale with a needle that sweeps to the band frequency
+   on entry (Law 5: Weekly = dial-needle sweep). Pure Transmission
+   (the radio conceit), CSS-drawn, aria-hidden.
+   ------------------------------------------------------------ */
+.mx-dial {
+  --mx-dial-h: 42px;
+  position: relative;
+  width: min(360px, 100%);
+  height: var(--mx-dial-h);
+  margin: 10px 0 6px;
+  border-bottom: 2px solid var(--mx-ink);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--mx-hair) 0 1px, transparent 1px 12px);
+  background-position: 0 100%;
+  background-size: 100% 60%;
+  background-repeat: no-repeat;
+}
+.mx-dial::after {                          /* a few taller ticks */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 78%;
+  background: repeating-linear-gradient(90deg,
+    var(--mx-ink) 0 1.5px, transparent 1.5px 60px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.mx-dial__needle {
+  position: absolute;
+  bottom: 0;
+  left: var(--mx-needle-x, 68%);
+  width: 2px;
+  height: 100%;
+  background: var(--mx-accent);
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.mx-dial__needle::before {
+  content: "";
+  position: absolute;
+  top: -5px; left: -3px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--mx-accent);
+}
+.mx-freq {
+  font-family: var(--mx-t-mono);
+  font-size: max(0.72rem, var(--mx-micro));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mx-accent);
+  display: block;
+  margin-top: 8px;
+}
+
+/* ------------------------------------------------------------
+   08 · MOTION — tier1 calm (rise / settle / row-tick / chart-
+   draw / dial-sweep). Extracted from core/14-motion.css. All
+   start-states are gated behind [data-mx-motion-ready] so JS-off
+   renders 100% of content; the controller (mx-motion.js) is the
+   only thing that stamps it. Motion attaches to furniture, never
+   running text (Law 5).
+   ------------------------------------------------------------ */
+[data-mx] {
+  --mx-m-rise: 32px;                                   /* was 20 — a clearer lift */
+  --mx-m-dur: 720ms;                                   /* was 640 */
+  --mx-m-settle: 1.8deg;                               /* settle unit; the tape-down swing */
+  --mx-m-ease: cubic-bezier(0.22, 0.9, 0.3, 1);
+  --mx-m-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mx-m-stagger: 100ms;                               /* was 80 */
+}
+@keyframes mx-rise-in {
+  from { opacity: 0; transform: translateY(var(--mx-m-rise)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* TAPE-DOWN SETTLE — the object drops in lifted and over-rotated (~5.4° off
+   its rest tilt), fades in, tips just past level the other way, then settles
+   onto its resting tilt. A clearly-visible placed-by-hand motion, still calm
+   (no slam/flip). Overshoot is built into the keyframes, so it rides the
+   smooth ease, not the spring. */
+@keyframes mx-settle-in {
+  0%   { opacity: 0;
+         transform: translateY(var(--mx-m-rise))
+           rotate(calc(var(--mx-tilt, -1deg) + var(--mx-m-settle) * 3)); }
+  52%  { opacity: 1; }
+  76%  { transform: translateY(0)
+           rotate(calc(var(--mx-tilt, -1deg) - var(--mx-m-settle) * 0.9)); }
+  100% { opacity: 1; transform: translateY(0) rotate(var(--mx-tilt, -1deg)); }
+}
+@keyframes mx-row-tick {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes mx-chart-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes mx-dial-sweep { from { transform: rotate(-104deg); } }
+
+[data-mx-motion-ready] [data-motion="tier1"] .mx-rise:not(.is-in) {
+  opacity: 0; transform: translateY(var(--mx-m-rise));
+}
+[data-mx-motion-ready] [data-motion="tier1"] .mx-rise.is-in {
+  animation: mx-rise-in var(--mx-m-dur) var(--mx-m-ease) backwards;
+  animation-delay: min(calc(var(--mx-i, 0) * var(--mx-m-stagger)), 420ms);
+}
+[data-mx-motion-ready] [data-motion="tier1"] .mx-settle:not(.is-in) { opacity: 0; }
+[data-mx-motion-ready] [data-motion="tier1"] .mx-settle.is-in {
+  animation: mx-settle-in calc(var(--mx-m-dur) + 240ms) var(--mx-m-ease) backwards;
+  animation-delay: min(calc(var(--mx-i, 0) * var(--mx-m-stagger)), 420ms);
+}
+/* sequenced rows tick in --mx-i order (fixtures ledger, standings, datums) —
+   larger lift + wider stagger so the cascade reads clearly on a real scroll */
+[data-mx-motion-ready] [data-motion="tier1"] .mx-seq:not(.is-in) .mx-row { opacity: 0; }
+[data-mx-motion-ready] [data-motion="tier1"] .mx-seq.is-in .mx-row {
+  animation: mx-row-tick 480ms var(--mx-m-ease) backwards;
+  animation-delay: min(calc(var(--mx-i, 0) * 95ms), 760ms);
+}
+/* sparkline / chart line draws on reveal */
+[data-mx-motion-ready] [data-motion="tier1"] .mx-chart.is-in .mx-chartline {
+  stroke-dasharray: 1;
+  animation: mx-chart-draw 1250ms var(--mx-m-ease) backwards;
+}
+[data-mx-motion-ready] [data-motion="tier1"] .mx-chart:not(.is-in) .mx-chart__dot { opacity: 0; }
+[data-mx-motion-ready] [data-motion="tier1"] .mx-chart.is-in .mx-chart__dot {
+  animation: mx-rise-in 360ms var(--mx-m-ease) 1050ms backwards;
+}
+/* signature: dial needle sweeps to its frequency on band entry */
+[data-mx-motion-ready] [data-motion="tier1"] .mx-sig-dial-sweep.is-in .mx-dial__needle {
+  animation: mx-dial-sweep 1000ms var(--mx-m-spring) backwards;
+}
+/* hover settles — furniture acknowledges the hand */
+[data-motion="tier1"] .mx-card,
+[data-motion="tier1"] .mx-ticket,
+[data-motion="tier1"] .mx-scorecard { transition: transform 0.35s var(--mx-m-ease); }
+[data-motion="tier1"] .mx-card:hover { transform: rotate(0deg) scale(1.015); }
+[data-motion="tier1"] .mx-ticket:hover,
+[data-motion="tier1"] .mx-scorecard:hover { transform: rotate(0deg); }
+
+/* ------------------------------------------------------------
+   09 · RESPONSIVE — 390px stacking; Law-8 type floors held.
+   ------------------------------------------------------------ */
+@media (max-width: 720px) {
+  .mx-twocol { grid-template-columns: 1fr; }
+  .mx-twocol__aside { justify-items: center; }
+}
+@media (max-width: 560px) {
+  .mx-shelf { gap: 28px 20px; margin: 34px 0; }
+  .mx-shelf > *:nth-child(2n) { margin-top: 12px; }
+  .mx-card, .mx-card--chart { width: min(320px, 100%); }
+  .mx-ticket { width: 100%; grid-template-columns: 1fr 84px; }
+  .mx-ticket::before, .mx-ticket::after { right: 77px; }
+  .mx-scorecard { width: 100%; }
+  .mx-ledger__row { grid-template-columns: 56px 1fr; }
+  .mx-ledger__result { grid-column: 2; justify-self: start; margin-top: 2px; }
+  .mx-quote { padding: 20px 18px 16px; margin: 28px 0; }
+  .mx-dial { width: 100%; }
+  /* Law-8 floors reasserted at phone width */
+  .mx-ledger__caption, .mx-ledger__date, .mx-ledger__result,
+  .mx-ticket__meta, .mx-card__credit, .mx-scorecard__title,
+  .mx-scorecard td, .mx-scorecard th, .mx-quote figcaption,
+  .mx-freq, .mx-chart__cap { font-size: max(0.72rem, var(--mx-micro)); }
+}
+
+/* ------------------------------------------------------------
+   99 · REDUCED-MOTION GATE — kills every mx animation/transition
+   under [data-mx]; content is simply present, never held hidden.
+   The controller additionally no-ops when the preference is set.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  [data-mx] *, [data-mx] *::before, [data-mx] *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+  [data-mx-motion-ready] [data-motion="tier1"] .mx-rise:not(.is-in),
+  [data-mx-motion-ready] [data-motion="tier1"] .mx-settle:not(.is-in) {
+    opacity: 1; transform: rotate(var(--mx-tilt, 0deg));
+  }
+  [data-mx-motion-ready] [data-motion="tier1"] .mx-seq:not(.is-in) .mx-row { opacity: 1; }
+}
+
+/* ============================================================
+   MX WEEKLY · COVERAGE-REBUILD FURNITURE       WP-3, 2026-07-26
+   SPEC §3.4/§3.11 contracts whose base component lives in
+   10-mx-weekly.css and therefore reads the --mx-* alias:
+     .mx-ledger[data-role="results-ledger"]   (defect D)
+     .mx-ledger[data-role="demoted-lead"]     (defect C)
+     .mx-ledger__row[data-resolves-loop]      (defect D)
+     .mx-scorecard[data-table-kind="…"]       (defect D)
+   Full rationale: weekly.json § furniture_layer.components +
+   § structural_hooks, and EVIDENCE/WP-3.md. Every value resolves
+   through the transmission alias (Law 11) — no new colour, font
+   or token. Attribute-scoped: markup without these attributes
+   renders exactly as before.
+   ============================================================ */
+
+/* --- 01 · RESULTS LEDGER — results of record, nothing provisional.
+   data-sport is required on every row (a SPECIFIC sport token; never
+   multi_sport). Hairline sport gutter so rows from different sports do not
+   read as one long run of the same competition; the leading row is the week's
+   biggest result and gets the accent. --- */
+.mx-ledger[data-role="results-ledger"] .mx-ledger__caption { border-bottom-width: 2px; }
+.mx-ledger[data-role="results-ledger"] .mx-ledger__row[data-sport] {
+  padding-left: 12px;
+  box-shadow: inset 2px 0 0 var(--mx-hair);
+}
+.mx-ledger[data-role="results-ledger"] .mx-ledger__row:first-of-type[data-sport] {
+  box-shadow: inset 2px 0 0 var(--mx-accent);
+}
+
+/* --- 02 · DEMOTED LEAD — a story that held the cover and no longer does.
+   The demotion has to be visible, and this identity says "no longer the loudest
+   thing here" by withdrawing the accent: light top rule, pencil-grey caption,
+   signal-blue result column. Vermilion belongs to what leads. --- */
+.mx-ledger[data-role="demoted-lead"] { border-top: 1px solid var(--mx-ink); margin: 40px 0; }
+.mx-ledger[data-role="demoted-lead"] .mx-ledger__caption {
+  color: var(--mx-ink-soft);
+  border-bottom-style: dotted;
+}
+.mx-ledger[data-role="demoted-lead"] .mx-ledger__result { color: var(--mx-support-1); }
+.mx-ledger[data-role="demoted-lead"] .mx-ledger__date { color: var(--mx-ink-soft); }
+
+/* --- 03 · RESOLVED LOOP — same blue spine as the core weekly, so a closure
+   reads identically wherever it lands. --- */
+.mx-ledger__row[data-resolves-loop] {
+  padding-left: 12px;
+  box-shadow: inset 2px 0 0 var(--mx-accent-2);
+}
+.mx-ledger__row[data-resolves-loop] .mx-ledger__result { color: var(--mx-accent-2); }
+
+/* --- 04 · POLYMORPHIC STANDINGS CARD — data-table-kind ∈ league · medal · gc ·
+   leaderboard · championship · finance. Shared: numerals line up whatever the
+   subject, and any kind may carry a head row (a medal table needs G/S/B heads).
+   `finance` is the sixth and only non-sport kind (SPEC §3.11 amendment). --- */
+.mx-scorecard[data-table-kind] td,
+.mx-scorecard[data-table-kind] th { font-variant-numeric: tabular-nums; }
+.mx-scorecard[data-table-kind] th {
+  font-weight: 700;
+  color: var(--mx-accent);
+  letter-spacing: 0.12em;
+  border-bottom: 1.5px solid var(--mx-card-ink);
+}
+
+/* league / championship — position · name · points. A season table's story is
+   the podium, so championship rules off after third. */
+.mx-scorecard[data-table-kind="league"] td:last-child,
+.mx-scorecard[data-table-kind="championship"] td:last-child {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mx-scorecard[data-table-kind="championship"] tr:nth-child(3) td {
+  border-bottom: 1.5px solid var(--mx-card-ink);
+}
+
+/* medal — rank · nation · G · S · B (· total): three-to-four narrow numeric
+   columns instead of one gap column, the shape the old card could not hold.
+   Gold is the sort key, so it takes the weight; silver/bronze stay quiet. */
+.mx-scorecard[data-table-kind="medal"] td,
+.mx-scorecard[data-table-kind="medal"] th { padding-right: 8px; }
+.mx-scorecard[data-table-kind="medal"] td:nth-child(n + 3),
+.mx-scorecard[data-table-kind="medal"] th:nth-child(n + 3) {
+  width: 30px;
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
+.mx-scorecard[data-table-kind="medal"] td:nth-child(3) {
+  font-weight: 700;
+  color: var(--mx-accent);
+}
+.mx-scorecard[data-table-kind="medal"] td:nth-child(4),
+.mx-scorecard[data-table-kind="medal"] td:nth-child(5) { color: var(--mx-ink-soft); }
+
+/* gc / leaderboard — a time gap or a score to par: mono breathing room, never
+   wraps mid-value, and the leader's figure is the headline number. */
+.mx-scorecard[data-table-kind="gc"] .mx-scorecard__gap,
+.mx-scorecard[data-table-kind="gc"] td:last-child,
+.mx-scorecard[data-table-kind="leaderboard"] .mx-scorecard__gap,
+.mx-scorecard[data-table-kind="leaderboard"] td:last-child {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.mx-scorecard[data-table-kind="gc"] tr:first-child .mx-scorecard__gap,
+.mx-scorecard[data-table-kind="gc"] tr:first-child td:last-child,
+.mx-scorecard[data-table-kind="leaderboard"] tr:first-child .mx-scorecard__gap,
+.mx-scorecard[data-table-kind="leaderboard"] tr:first-child td:last-child {
+  color: var(--mx-accent);
+  font-weight: 700;
+}
+.mx-scorecard[data-table-kind="leaderboard"] tr.is-cut td {
+  border-bottom: 1.5px dashed var(--mx-card-ink);   /* the cut line, when shown */
+}
+
+/* finance — a REFERENCE card, not a ranking: label · figure, "as of" a date. No
+   position column, no podium rule-off — nothing in it is winning. The label
+   column wraps; the figure column is atomic and mixed-unit ("3.75%", "−0.16pp",
+   "30 JUL"), so it shrink-wraps and never splits a value. */
+.mx-scorecard[data-table-kind="finance"] .mx-scorecard__gap,
+.mx-scorecard[data-table-kind="finance"] td:last-child {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+/* The highlighted row is the reference figure the others are read against, not a
+   leader: vermilion belongs to what leads or wins (same doctrine as
+   data-role="demoted-lead"), so the anchor takes signal blue. */
+.mx-scorecard[data-table-kind="finance"] tr.is-lead .mx-scorecard__gap,
+.mx-scorecard[data-table-kind="finance"] tr.is-lead td:last-child {
+  color: var(--mx-support-1);
+}
+
+/* --- 05 · NARROW WIDTHS (the card is already width:100% under 640px) --- */
+@media (max-width: 640px) {
+  .mx-scorecard[data-table-kind="medal"] td:nth-child(n + 3),
+  .mx-scorecard[data-table-kind="medal"] th:nth-child(n + 3) { width: 26px; }
+  .mx-ledger[data-role="results-ledger"] .mx-ledger__row[data-sport],
+  .mx-ledger__row[data-resolves-loop] { padding-left: 9px; }
+}
+
+</style>
+</head>
+<body data-skin="transmission" data-mx data-motion="tier1" data-format="weekly" data-mx-chrome="pill">
+<!-- the-signal:back -->
+<style data-signal-back>
+  .signal-back-to-archive {
+    position: fixed;
+    top: max(0.75rem, env(safe-area-inset-top, 0px));
+    left: max(0.75rem, env(safe-area-inset-left, 0px));
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(20, 20, 30, 0.72);
+    color: #fff;
+    font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .signal-back-to-archive:hover { background: rgba(20, 20, 30, 0.88); }
+  .signal-back-to-archive:active { transform: scale(0.96); }
+  .signal-back-to-archive svg { display: block; opacity: 0.9; }
+  @media print { .signal-back-to-archive { display: none; } }
+</style>
+<a href="../" class="signal-back-to-archive" aria-label="Back to The Signal archive">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  <span>The Signal</span>
+</a>
+<!-- /the-signal:back -->
+<div class="issue">
+
+  <!-- ================= COVER ================= -->
+  <header class="cover" data-cover-leads-on="long_read">
+    <div class="cover__top">
+      <span class="mono">A Personal Weekly · Received &amp; Tuned</span>
+      <span class="mono price">Sunday Edition</span>
+    </div>
+  <div class="wave wave--ink" aria-hidden="true">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H60 l6 -10 6 20 6 -20 6 20 6 -20 6 10 H160 l5 -8 5 16 5 -16 5 16 5 -8 H280 l7 -12 7 24 7 -24 7 24 7 -12 H420 l4 -6 4 12 4 -12 4 12 4 -6 H540 l6 -11 6 22 6 -22 6 22 6 -11 H680 l5 -7 5 14 5 -14 5 14 5 -7 H800" fill="none" stroke="currentColor" stroke-width="2.0"/>
+    </svg>
+  </div>
+
+    <h1 class="masthead">The <em>Signal</em></h1>
+    <div class="masthead__sub">
+      <span class="tag">tuning in to the week you lived</span>
+      <span class="mono">EST. 2026</span>
+    </div>
+
+    <div class="cover__body">
+      <div class="lead">
+        <div class="mono lead__eyebrow">BAND 01 — THE LEAD TRANSMISSION · THE LONG READ</div>
+        <h2 class="lead__head">The biggest entertainment launch in history lands <span class="hl">before a ball is kicked</span>.</h2>
+        <p class="lead__stand">Grand Theft Auto VI arrived on Wednesday after thirteen years — a record-tying 99 on Metacritic and an estimated $1.84bn and nineteen million copies in days, a medium now out-earning Hollywood. And the week&#x27;s sport? Still unplayed as the coffee cools: the race in Vegas, the leagues back from the break, all of it still ahead of you.</p>
+      </div>
+
+      <nav class="tuner" aria-label="In this transmission">
+        <div class="tuner__label">
+          <span class="mono">STATION LIST</span>
+          <span class="mono">№035</span>
+        </div>
+        <div class="station on" data-station data-nav-band="long_read">
+          <span class="freq">88.9</span>
+          <span class="name"><b>The Long Read:</b> the biggest launch in history</span>
+        </div>
+        <div class="station" data-station data-nav-band="touchline">
+          <span class="freq">98.4</span>
+          <span class="name">A settled title; the weekend still to come</span>
+        </div>
+        <div class="station on" data-station data-nav-band="pixel_byte">
+          <span class="freq">104.7</span>
+          <span class="name"><b>GTA VI:</b> the launch, the crash, the numbers</span>
+        </div>
+        <div class="station" data-station data-nav-band="screen_sound">
+          <span class="freq">106.0</span>
+          <span class="name">Hunger Games returns; a synthpop debut</span>
+        </div>
+        <div class="station" data-station data-nav-band="bookmark">
+          <span class="freq">90.1</span>
+          <span class="name">Three for the nightstand</span>
+        </div>
+        <div class="station" data-station data-nav-band="this_week_in_history">
+          <span class="freq">94.6</span>
+          <span class="name">This week in <b>1963</b>: three deaths, one afternoon</span>
+        </div>
+        <div class="station on" data-station data-nav-band="the_desk">
+          <span class="freq">92.3</span>
+          <span class="name"><b>The Desk:</b> a rate rising, a block at maintenance</span>
+        </div>
+        <div class="station" data-station data-nav-band="rabbit_hole">
+          <span class="freq">101.2</span>
+          <span class="name">Down the rabbit hole to the night the stars fell</span>
+        </div>
+        <div class="station on" data-station data-nav-band="on_the_radar">
+          <span class="freq">96.5</span>
+          <span class="name">What's coming: a race, a vote, a rate</span>
+        </div>
+      </nav>
+    </div>
+
+    <div class="dataline">
+      <span class="mono">TRANSMISSION №035</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span class="mono">16–22 NOV 2026</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span class="mono">NORTHERN IRELAND</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span class="mono">FOLIO 035</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span class="mono">ONE SITTING</span>
+    </div>
+
+    <div class="folio" aria-hidden="true">035</div>
+  </header>
+
+  <div class="wave wave--blue" aria-hidden="true" style="padding:0 40px;">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H40 l5 -9 5 18 5 -18 5 18 5 -9 H120 l7 -13 7 26 7 -26 7 26 7 -13 H260 l4 -6 4 12 4 -12 4 12 4 -6 H360 l6 -11 6 22 6 -22 6 22 6 -11 H500 l5 -8 5 16 5 -16 5 16 5 -8 H620 l7 -13 7 26 7 -26 7 26 7 -13 H800" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- MOVEMENT I · THE OPEN -->
+  <div class="movement" data-movement="open">
+    <div class="movement__rule">
+      <span class="movement__no">I</span>
+      <span class="movement__name">The Open</span>
+      <span class="mono movement__meta">LETTER · NUMBERS · DIGEST</span>
+    </div>
+  </div>
+
+  <div class="band" data-band="the_letter">
+    <div class="bandhead">
+      <span class="mono code">BAND 02 — <b>THE LETTER</b></span>
+      <span class="mono runtime">FROM THE EDITOR</span>
+    </div>
+  </div>
+  <section class="letter">
+<h2>The launch and the lull.</h2>
+    <p class="kicker">The biggest entertainment release ever is already behind us; the week's sport hasn't begun.</p>
+    <p class="first">Some Sundays the news has resolved before you sit down with it, and some Sundays it hasn't. This one is both. On Wednesday Grand Theft Auto VI arrived after a thirteen-year wait and landed a Metacritic 99 — a number only one game has matched, and not since 1998. By the time you read this it has sold more in a few days than most studios manage in a career. The sport, meanwhile, is still to come: the Las Vegas Grand Prix and the weekend's league fixtures are all ahead of the coffee, unwritten as I type.</p>
+    <p>So the weight of the issue sits up front, where the story is settled. The Long Read takes the measure of that launch — what it cost, and how a video game became the largest commercial event of the year. One note for the date: it is the 22nd of November, sixty-three years on from Dallas. The same few hours took C.S. Lewis and Aldous Huxley too, quietly, in the shadow of the news from Texas — three men, three very different ideas of the century.</p>
+    <p class="sig">— The Editor</p>
+    <p class="mono sigline">TRANSMITTED SUNDAY · 22 NOV 2026</p>
+  </section>
+
+  <div class="band" data-band="week_in_numbers">
+    <div class="bandhead">
+      <span class="mono code">BAND 03 — <b>THE WEEK IN NUMBERS</b></span>
+      <span class="mono runtime">THE LEDGER · SIGNAL METERED</span>
+    </div>
+  </div>
+  <section>
+    <div class="figures">
+      <div class="figures-frame" data-mx-event="statband">
+        <div class="fig-caption"><span>TABLE I · <b>DATUMS OF THE WEEK</b></span><span>№035</span></div>
+
+        <div class="fig-row" data-resolves-loop="loop_2026-11-19_gta6-launch">
+          <div class="fig-label">
+            <span class="k">GTA VI · Metacritic</span>
+            <span class="d">ties the all-time record standing since 1998 — but Ocarina of Time's 99 rests on 22 reviews, this one on more than 150, with 118 perfect scores</span>
+          </div>
+          <div class="fig-val"><span class="win">99</span></div>
+        </div>
+
+        <div class="fig-row">
+          <div class="fig-label">
+            <span class="k">Launch revenue, in days</span>
+            <span class="d">Sensor Tower's estimate for the biggest entertainment launch in history — around 19 million copies, PlayStation roughly three-quarters of them</span>
+          </div>
+          <div class="fig-val">$1.84<small>bn</small></div>
+        </div>
+
+        <div class="fig-row" data-resolves-loop="loop_2026-11-18_leonids">
+          <div class="fig-label">
+            <span class="k">Leonid peak rate</span>
+            <span class="d">the shower's quiet year, no outburst — a first-quarter Moon washed out the fainter trails until it set near midnight, leaving the pre-dawn hours darkest</span>
+          </div>
+          <div class="fig-val">~10–15<small>/hr</small></div>
+        </div>
+
+        <div class="fig-row">
+          <div class="fig-label">
+            <span class="k">Bank Rate</span>
+            <span class="d">the Bank of England's 5 November hike, a 25-basis-point step that now threads through to the high-street lenders</span>
+          </div>
+          <div class="fig-val">4.00<small>%</small></div>
+        </div>
+
+        <div class="fig-row">
+          <div class="fig-label">
+            <span class="k">Nationwide SMR, from 1 Dec</span>
+            <span class="d">the standard mortgage rate climbs a quarter-point from 6.49% — the slow squeeze on anyone sitting off a fix</span>
+          </div>
+          <div class="fig-val">6.74<small>%</small></div>
+        </div>
+
+        <div class="fig-row">
+          <div class="fig-label">
+            <span class="k">Training block</span>
+            <span class="d">hypertrophy held at maintenance-to-surplus, rebuilding volume steadily since the summer</span>
+          </div>
+          <div class="fig-val">Block 3</div>
+        </div>
+
+        <div class="fig-foot"><span>CARRIED FORWARD · THE RACE AND THE LEAGUES, STILL UNPLAYED</span><span>ISSUE №035 · THE LAUNCH BEFORE THE KICK-OFF</span></div>
+      </div>
+    </div>
+
+    <div class="mx-card mx-card--chart" data-mx-event="chart" style="margin:30px auto 6px;">
+      <div class="mx-card__window">
+        <span class="mx-chart__cap">GTA VI launch revenue · $bn, first days → release day</span>
+        <div class="mx-chart">
+          <svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A short rising line: GTA VI's estimated revenue climbs from about 1.65 billion dollars in its first days to about 1.84 billion by release day.">
+            <line class="mx-chart__base" x1="0" y1="84" x2="260" y2="84"/>
+            <path class="mx-chartline" pathLength="1" d="M6,70 L254,36"/>
+            <circle class="mx-chart__dot" cx="254" cy="36" r="3.4"/>
+            <text class="mx-chart__label" x="6" y="94">first days · $1.65bn</text>
+            <text class="mx-chart__label" x="176" y="94">release day · $1.84bn</text>
+          </svg>
+        </div>
+      </div>
+      <div class="mx-card__caption">a medium now out-earning a Hollywood opening weekend</div>
+      <span class="mx-card__credit">Chart · The Signal · Sensor Tower estimate</span>
+    </div>
+  </section>
+
+  <div class="band" data-band="caught_up">
+    <div class="bandhead">
+      <span class="mono code">BAND 04 — <b>CAUGHT UP</b></span>
+      <span class="mono runtime">EVERYTHING THAT MOVED, IN EIGHT LINES</span>
+    </div>
+  </div>
+  <section class="caughtup">
+    <ol class="digest">
+      <li><p><b>Shenzhen.</b> Trump, Xi Jinping and Putin held <a href="https://www.itv.com/news/2026-11-19/talks-among-china-russia-and-us-dont-yield-major-breakthroughs">the first-ever three-way summit</a> of the three leaders (19 Nov) — about 90 minutes on the APEC sidelines. No breakthrough: a vague pledge to talk on nuclear-arms risk and ~$30bn in mutual US–China tariff cuts, but the joint statements touched neither Taiwan nor Ukraine. The format itself is the message.</p></li>
+      <li><p><b>The oil shock.</b> The IEA called the Iran war <a href="https://www.gulf-times.com/article/722343/business/iran-war-causes-the-biggest-ever-oil-market-disruption-says-iea">the largest disruption to global oil and gas trade in history</a> (19 Nov) — ~2.8 billion barrels of oil and ~60 bcm of gas lost from the Gulf, nearly triple the ~1bn barrels of the 1978–79 revolution. Its price tail outlasts the fighting.</p></li>
+      <li><p><b>Re-elimination.</b> The US <a href="https://www.contemporarypediatrics.com/view/us-loses-measles-elimination-status-cdc-outlines-re-elimination-plan">lost its measles elimination status</a> (17 Nov), PAHO ruling that transmission had run past twelve months — the first such loss since the status was granted in 2000. The CDC has logged 5,182 cases, the most since 1991, and six deaths.</p></li>
+      <li><p><b>The drone ledger.</b> Russia's defence ministry claimed <a href="https://united24media.com/war-in-ukraine/russia-claims-record-ukrainian-drone-attack-for-second-day-in-a-row-reports-1441-interceptions-24433">record Ukrainian drone attacks</a> on back-to-back nights — 1,336 downed overnight on 16 Nov, 1,441 on 17 Nov, over 2,000 across one 24-hour span. Kyiv hasn't confirmed the scale; the figures are unverified, but the claimed size itself marks an escalation.</p></li>
+      <li><p><b>One router.</b> A single newly-installed router at an FAA radio facility in El Dorado, Arkansas triggered <a href="https://aiaa.org/?p=37879">the longest US nationwide ground stop in 25 years</a> (13 Nov): 17 of 22 route centres hit comms failures and ~12,462 flights were cancelled, with no sign of a cyberattack.</p></li>
+      <li><p><b>Spain votes.</b> Spain holds <a href="https://aljazeera.com/news/2026/10/5/spanish-prime-minister-pedro-sanchez-announces-snap-election">a snap general election on 29 November</a>, called by Pedro Sánchez after Congress rejected two housing decrees; polls point to a PP-led government with Vox support as the likeliest outcome.</p></li>
+      <li><p><b>And the game.</b> Grand Theft Auto VI landed Wednesday to <a href="https://www.techpowerup.com/354998/gta-6-review-roundup-99-on-metacritic-and-118-perfect-scores">a record-tying 99 on Metacritic</a> — the full reckoning is in the Long Read.</p></li>
+    </ol>
+  </section>
+  <div class="wave wave--ink" aria-hidden="true" style="margin-top:26px;color:var(--signal);">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H70 l6 -11 6 22 6 -22 6 22 6 -11 H180 l5 -9 5 18 5 -18 5 18 5 -9 H300 l8 -14 8 28 8 -28 8 28 8 -14 H460 l4 -7 4 14 4 -14 4 14 4 -7 H580 l6 -11 6 22 6 -22 6 22 6 -11 H720 l5 -8 5 16 5 -16 5 16 5 -8 H800" fill="none" stroke="currentColor" stroke-width="2.0"/>
+    </svg>
+  </div>
+
+  <!-- MOVEMENT II · THE LONG READ -->
+  <div class="movement" data-movement="long-read">
+    <div class="movement__rule">
+      <span class="movement__no">II</span>
+      <span class="movement__name">The Long Read</span>
+      <span class="mono movement__meta">ONE PIECE · SETTLE IN</span>
+    </div>
+  </div>
+
+  <div class="band" data-band="long_read">
+    <div class="bandhead">
+      <span class="mono code">BAND 05 — <b>THE LONG READ</b></span>
+      <span class="mono runtime">SIGNAL STRONG</span>
+    </div>
+  </div>
+  <section class="longread" data-role="long-read" data-vintage="news">
+    <div class="lr-title">
+      <div class="mono" style="color:var(--signal);">THIRTEEN YEARS, THEN A RECORD</div>
+      <h2>The week a game out-earned <em>Hollywood</em></h2>
+      <p class="stand">Grand Theft Auto VI arrived on Wednesday after thirteen years. It opened to a record-tying 99 on Metacritic and, by the early estimates, took around $1.84 billion in its first days — one entertainment product big enough to move a listed company on its own.</p>
+      <p class="mono byline">BY THE EDITOR · THE LONG READ · 22 NOV 2026</p>
+    </div>
+
+    <div class="lr-body">
+      <p class="first" data-resolves-loop="loop_2026-11-19_gta6-launch">Grand Theft Auto VI went on sale worldwide on Wednesday 19 November, on PlayStation 5 and Xbox Series X|S, thirteen years after Grand Theft Auto V. The wait had become a running joke and then a kind of folklore; the game that ended it did not disappoint the people whose job is to be hard to please. It debuted at a Metacritic score of 99 on PS5 — tying the highest launch score the site has ever recorded, a mark held since 1998 by The Legend of Zelda: Ocarina of Time. Nothing about a review aggregate decides whether a game is good. But a number that round, arriving on a launch this large, is less a verdict than an event in itself, and it set the terms for everything that followed in the days after.</p>
+
+      <div data-mx-event="figure" class="plate-img lead" data-shows="gameplay" data-capture-year="2025" data-licence="PRESS-KIT-EDITORIAL" data-allows-derivatives="false">
+        <img src="/assets/cached/a8a9e2b98102.jpg" alt="A Grand Theft Auto VI gameplay screenshot: a character takes cover and fires a weapon in a sunlit urban street, with the game's heads-up display — a minimap, health and weapon icons — visible at the edges of the frame" loading="lazy">
+        <div class="plate-cap">
+          <span class="mono fig">FIG. 01</span>
+          <span class="txt">Grand Theft Auto VI in motion, from 2025 pre-launch footage — the game that ended a thirteen-year wait and opened at a score only one other title has ever matched.<span class="credit">Still: Rockstar Games · GTA VI press screenshot, editorial use</span></span>
+        </div>
+      </div>
+
+      <p>The 99 is worth holding up to the light, because the two records it ties are not really the same achievement. The mark had stood for 28 years, and it had stood for a reason. Ocarina of Time's 99 rests on 22 reviews, logged in a year when a handful of magazines spoke for the whole medium and a single generous verdict could swing the average. Grand Theft Auto VI's rests on more than 150 critic reviews, of which 118 were perfect scores. To hold a near-unanimous consensus across that many outlets — across a press corps that now rewards disagreement and spends its energy looking for the flaw — is a different and harder thing than topping a short list in 1998. The record is tied on paper; in practice the breadth underneath GTA VI's number is the part that has no precedent. A game this big, reviewed this widely, almost never lands this cleanly, because at that sample size the outliers usually cancel the ecstasy out. Here they did not. The consensus held, and held at the ceiling.</p>
+
+      <figure class="mx-quote" data-mx-event="quote">
+        <blockquote>The cultural and economic heft of video games.</blockquote>
+        <figcaption>— <cite><b>Al Jazeera</b></cite> · on what the GTA VI launch demonstrates</figcaption>
+      </figure>
+
+      <p>The money arrived faster than the reviews could be counted. The analytics firm Sensor Tower put early sales at roughly 17 million copies and about $1.65 billion in revenue in the opening days, rising to an estimated 19 million copies and around $1.84 billion by release day — with PlayStation accounting for roughly three-quarters of the early purchases. These are outside estimates, not official figures: Take-Two Interactive, which owns Rockstar, has confirmed none of them, and the true numbers could land either side. But the order of magnitude is not in dispute, and it is the order of magnitude that matters. A single product, sold for the price of a few cinema tickets, cleared more than a billion and a half dollars before most of the world had finished its first week with it.</p>
+
+      <div data-mx-event="figure" class="plate-img" data-shows="chart" data-capture-year="" data-licence="CC0" data-allows-derivatives="true">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20760%20236%22%20width%3D%22760%22%20height%3D%22236%22%20role%3D%22img%22%20aria-label%3D%22Bar%20chart%20of%20Grand%20Theft%20Auto%20VI%20copies%3A%20about%2017%20million%20in%20the%20first%20days%2C%20about%2019%20million%20by%20release%20day%2C%20and%20a%20Wells%20Fargo%20forecast%20of%2065%20million%20for%20the%20financial%20year%20to%20March%202027%22%3E%3Crect%20width%3D%22760%22%20height%3D%22236%22%20fill%3D%22%23F5F0E6%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%2230%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20letter-spacing%3D%222.2%22%20fill%3D%22%238A8578%22%3EGRAND%20THEFT%20AUTO%20VI%20%26%23183%3B%20COPIES%2C%20IN%20MILLIONS%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%2250%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210.5%22%20letter-spacing%3D%221.1%22%20fill%3D%22%23243F5C%22%3ESENSOR%20TOWER%20ESTIMATES%20%26%23183%3B%20WELLS%20FARGO%20FORECAST%20%26%23183%3B%20TAKE-TWO%20UNCONFIRMED%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%2290%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20letter-spacing%3D%220.6%22%20fill%3D%22%2316151A%22%3EFIRST%20DAYS%3C%2Ftext%3E%3Crect%20x%3D%22196%22%20y%3D%2276%22%20width%3D%22135.0%22%20height%3D%2222%22%20fill%3D%22%23243F5C%22%2F%3E%3Ctext%20x%3D%22339.0%22%20y%3D%2292%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20fill%3D%22%2316151A%22%3E~17M%20%26%23183%3B%20~%241.65BN%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22130%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20letter-spacing%3D%220.6%22%20fill%3D%22%2316151A%22%3ERELEASE%20DAY%3C%2Ftext%3E%3Crect%20x%3D%22196%22%20y%3D%22116%22%20width%3D%22150.8%22%20height%3D%2222%22%20fill%3D%22%23243F5C%22%2F%3E%3Ctext%20x%3D%22354.8%22%20y%3D%22132%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20fill%3D%22%2316151A%22%3E~19M%20%26%23183%3B%20~%241.84BN%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22170%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20letter-spacing%3D%220.6%22%20fill%3D%22%2316151A%22%3EFY2027%20FORECAST%3C%2Ftext%3E%3Crect%20x%3D%22196%22%20y%3D%22156%22%20width%3D%22516.0%22%20height%3D%2222%22%20fill%3D%22%23FF3B2F%22%2F%3E%3Ctext%20x%3D%22702.0%22%20y%3D%22172%22%20text-anchor%3D%22end%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20font-weight%3D%22700%22%20fill%3D%22%23F5F0E6%22%3E65M%3C%2Ftext%3E%3Cline%20x1%3D%22196%22%20y1%3D%22196%22%20x2%3D%22712%22%20y2%3D%22196%22%20stroke%3D%22%2316151A%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22218%22%20font-family%3D%22JetBrains%20Mono%2C%20ui-monospace%2C%20monospace%22%20font-size%3D%2210%22%20letter-spacing%3D%221%22%20fill%3D%22%2316151A%22%3EWELLS%20FARGO%20RAISED%20ITS%20CALL%20FROM%2035M%20TO%2065M%20ON%20LAUNCH%20SALES%20%3Ctspan%20fill%3D%22%238A8578%22%3E%28TO%20MAR%202027%29%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Chart: three bars showing Grand Theft Auto VI copies in millions — about 17 million in the first days (around $1.65bn), about 19 million by release day (around $1.84bn), and a 65 million forecast for the financial year to March 2027; a note records that Wells Fargo raised its call from 35 to 65 million on launch sales" loading="lazy">
+        <div class="plate-cap">
+          <span class="mono fig">FIG. 02</span>
+          <span class="txt">The opening days against the year ahead — the launch is a sliver of what the analysts now expect the game to sell by next spring.<span class="credit">Signal graphic · built from Sensor Tower and Wells Fargo figures in this piece · CC0</span></span>
+        </div>
+      </div>
+
+      <p>What makes this more than a very good sales week is what it did to the people who price Take-Two for a living. Its shares had fallen about 16 percent across 2026, dragged by a worry that has stalked the whole industry — that generative AI could erode the economics of hand-building a game this expensive, by making the content cheaper for someone else to churn out. The launch answered that worry in the only language a market reads. The stock rose on the sales news, and Wells Fargo nearly doubled its forecast, from 35 million copies to 65 million in Take-Two's financial year to March 2027. A single release, from a single studio, re-rated a publicly traded company inside a day. Films move studios over a quarter; this moved a share price over a weekend.</p>
+
+      <figure class="mx-quote" data-mx-event="quote">
+        <blockquote>Rockstar's scores are typically in the mid-90s, sometimes high 90s.</blockquote>
+        <figcaption>— <cite><b>Strauss Zelnick</b></cite>, Take-Two chief executive · in May, setting the bar the game then cleared</figcaption>
+      </figure>
+
+      <p>That compression is the genuinely new thing, more than the raw size. Plenty of products sell in the billions; very few do it in a window short enough to show up as a single candle on a stock chart. The forecast tells the same story from the other end. If the analysts are right that the year will bring 65 million copies, then the opening days — the 19 million the chart above counts — are less than a third of what the game is expected to sell by next spring, and the launch everyone watched is only the first chapter of the commercial story. A company spends years de-risking a bet this size across sequels, live services and back catalogue precisely so that no single week can define it. For one week, one game defined Take-Two anyway, and the market let it.</p>
+
+      <div class="pullquote" data-mx-event="quote">
+        A single product, sold for the price of a few cinema tickets, cleared more than a billion and a half dollars before most of the world had finished its first week with it.
+        <span class="attr">TRANSMISSION №035 · THE LONG READ</span>
+      </div>
+
+      <p>This is the point Al Jazeera reached for when it covered the launch, and it is the reason a game belongs on the front of a magazine that does not usually lead on one: the cultural and economic heft of video games. The comparison that framing invites has become unavoidable. The biggest openings Hollywood can manage are measured against what a single game now takes in its first days — and on this launch, the game wins the comparison outright. For a generation that grew up being told video games were a sideline to the real business of culture, the arithmetic has quietly inverted. The medium that was supposed to be the junior partner now posts the numbers the film industry dreams about, and does it from one title rather than a slate.</p>
+
+      <div data-mx-event="figure" class="plate-img" data-shows="key_art" data-capture-year="2026" data-licence="COPYRIGHT-EDITORIAL" data-allows-derivatives="false" style="max-width:420px;">
+        <img src="/assets/cached/b036968bd41a.jpg" alt="Promotional key art for Grand Theft Auto VI, showing the game's stylised logo and its neon-lit, sun-soaked setting in the manner of a vintage holiday postcard" loading="lazy">
+        <div class="plate-cap">
+          <span class="mono fig">FIG. 03</span>
+          <span class="txt">The game's 2026 key art — the marketing face of a launch that behaved less like a product release than a cultural event with a box-office number attached.<span class="credit">Image: Rockstar Games via IBTimes UK · editorial use</span></span>
+        </div>
+      </div>
+
+      <p>Scale on this order does not happen by accident, and it is the thirteen years that bought it. The gap since Grand Theft Auto V is longer than the entire working life of some of the franchises that launched and died in the meantime, and it did two things at once. It let anticipation compound — a game delayed long enough stops being a release and becomes an appointment the whole culture has pencilled in — and it gave Rockstar the room to make something on a scale that an annualised studio could never attempt. The reviews suggest the time was spent on the game rather than the hype. The sales suggest the hype would have been there regardless. The two together are why a launch in the third week of November could overshadow a weekend of sport before a ball was kicked.</p>
+
+      <p>It is worth being precise about how unusual that overshadowing is. A typical blockbuster borrows a weekend; this one annexed a week that had its own gravity — a Grand Prix, the leagues back from the international break, the ordinary furniture of a November. None of it competed for the oxygen. The launch did not merely sell well against the calendar; it rearranged what the calendar was about. That is the mark of a cultural event rather than a product cycle, and it is the quality the money is really measuring. The three-quarters of early sales that landed on PlayStation is a useful detail for anyone counting platforms, but the number that matters is simpler: enough people decided, at the same moment, that this was the thing to do, that a single piece of software became the week's main event on its own schedule.</p>
+
+      <div class="aside-note">
+        <div class="lbl mono">THE CASE AGAINST · <b>ONE SWALLOW, ONE SUMMER</b></div>
+        <h4>A record this singular may prove less than it seems.</h4>
+        <p>The same market that cheered the launch spent most of 2026 marking Take-Two down — roughly 16 percent — on the fear that AI could gut the economics of building games this way. One extraordinary release does not settle that argument; it answers this year's number without touching next decade's model. Grand Theft Auto is also sui generis. A thirteen-year wait and a near-unanimous 99 describe this franchise more than they prove any structural rule about games and cinema. The medium's heft is real. Whether it travels beyond the one title that keeps demonstrating it is the question the next big launch, not this one, will have to answer.</p>
+      </div>
+
+      <p>Both things can be true at once, which is the honest place to end. A near-perfect launch and a record-tying score and the better part of two billion dollars in a few days are not an illusion, and they are not nothing: they are the clearest sign yet that the biggest single events in entertainment are no longer films. And a market that spent the year nervous about this exact company is not wrong to keep one eye on the horizon even while it applauds. What is not in doubt is the thing the week put beyond argument. For one Wednesday in November, the most-watched launch on Earth was a video game — and the numbers it posted were the kind that used to belong only to Hollywood, back when Hollywood was the only place they could be posted at all.</p>
+    </div>
+  </section>
+  <div class="wave wave--ink" aria-hidden="true" style="margin-top:26px;color:var(--signal);">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H50 l6 -11 6 22 6 -22 6 22 6 -11 H160 l5 -9 5 18 5 -18 5 18 5 -9 H280 l7 -12 7 24 7 -24 7 24 7 -12 H420 l4 -7 4 14 4 -14 4 14 4 -7 H540 l6 -11 6 22 6 -22 6 22 6 -11 H680 l5 -8 5 16 5 -16 5 16 5 -8 H800" fill="none" stroke="currentColor" stroke-width="2.0"/>
+    </svg>
+  </div>
+
+  <!-- MOVEMENT III · THE ROUNDS -->
+  <div class="movement" data-movement="rounds">
+    <div class="movement__rule">
+      <span class="movement__no">III</span>
+      <span class="movement__name">The Rounds</span>
+      <span class="mono movement__meta">BRISK · SCANNABLE</span>
+    </div>
+  </div>
+
+  <div class="band" data-band="touchline">
+    <div class="bandhead">
+      <span class="mono code">BAND 06 — <b>THE TOUCHLINE</b></span>
+      <span class="mono runtime">SPORT</span>
+    </div>
+  </div>
+  <section class="round">
+    <div data-mx-event="figure" class="plate-img lead" data-shows="event_photo" data-capture-year="2026" data-licence="CC-BY-4.0" data-allows-derivatives="true">
+      <img src="/assets/cached/3c76d6cfa06e.jpg" alt="Andrea Kimi Antonelli in the silver Mercedes Formula 1 car on track at the 2026 Chinese Grand Prix, helmet turned into the corner" loading="lazy">
+      <div class="plate-cap"><span class="mono fig">FIG.</span><span class="txt">Andrea Kimi Antonelli, here at the Chinese Grand Prix earlier in 2026 — at twenty, the youngest drivers' champion the sport has had, his title sealed three weekends before the lights even came on in Las Vegas.<span class="credit">Liauzh · CC BY 4.0 · via Wikimedia Commons</span></span></div>
+    </div>
+
+    <p class="lead"><span class="drop">For once, sport handed over nothing</span> — not a trophy, not a final whistle, inside the week just gone. The race in Las Vegas, the Premier League back from the international break, Juventus at home to Venezia: every verdict that matters this weekend falls after this issue goes to print, and I am not in the habit of guessing them. What the week does leave is a settled picture at the top of Formula 1 and two league tables frozen mid-sentence by a fortnight of friendlies. So this is a reading of the board as it stands — the results land here next Sunday.</p>
+
+
+    <div class="mx-sig-dial-sweep" data-mx-event="chart" style="display:flex;flex-direction:column;align-items:center;margin:24px 0 8px;">
+      <div class="mx-dial" aria-hidden="true" style="--mx-needle-x:62%;"><span class="mx-dial__needle"></span></div>
+      <span class="mx-freq">Tuned · 98.4 · Vegas &amp; Turin</span>
+    </div>
+
+
+    <figure class="mx-quote" data-mx-event="quote">
+      <blockquote>The Kimi of 2026 is more prepared.</blockquote>
+      <figcaption>— <cite><b>Andrea Kimi Antonelli</b></cite> · <a href="https://www.formula1.com/en/latest/article/antonelli-explains-why-he-is-feeling-more-prepared-for-2026-as-he-reflects.1XK9PM3LDNGUVQiOeaC1jq">on the year he has just closed out</a></figcaption>
+    </figure>
+
+    <div class="scores">
+      <div class="score wide">
+        <span class="mono tag">98.4 · FORMULA 1 · THE TITLE, SETTLED</span>
+        <h3>A champion crowned before Vegas</h3>
+        <p>The 2026 championships are both already won. <a href="https://www.formula1.com/en/results/2026/races">Antonelli clinched the drivers' title at Mexico City on 1 November</a>, the youngest champion in the sport's history at twenty, and Mercedes sealed the constructors' crown in São Paulo a week later. That makes the Strip the opening leg of a <a href="https://www.formula1.com/en/latest/article/what-time-is-the-formula-1-2026-las-vegas-grand-prix-and-how-can-i-watch-it.5klYngWOQMjROxZ3nEp5Pr">settled-title closing triple</a> — Vegas, then Qatar, then Abu Dhabi — three races run for pride, podium places and the record books rather than the trophy. Lights out in Nevada came at 04:00 GMT on Sunday; who actually won it lands here next week. <span class="num">Title: done.</span></p>
+      </div>
+    </div>
+
+    <p>There is a particular kind of racing a dead rubber invites. With nothing left to lose, the order at the front loosens — the intra-team scrap, the audition for a 2027 seat, the driver who gambles on a one-stop because the standings no longer punish him for it. A settled title does not make the final three rounds meaningless so much as it changes the stakes from a season to an afternoon. For a champion still only a year into the job, closing out a dominant year under the Las Vegas lights is its own kind of statement.</p>
+
+    <div data-mx-event="figure" class="plate-img" data-shows="event_photo" data-capture-year="2025" data-licence="COPYRIGHT-EDITORIAL" data-allows-derivatives="false">
+      <img src="/assets/cached/47a916b3d2e3.webp" alt="A Formula 1 car running under floodlights on the Las Vegas Strip street circuit at night, casino towers behind the barriers" loading="lazy">
+      <div class="plate-cap"><span class="mono fig">FIG.</span><span class="txt">Formula 1 under the lights on the Las Vegas Strip, 2025 — illustrative of the Strip's fast anticlockwise night race; this year's verdict comes too late for this page.<span class="credit">Photo: Formula 1 · editorial use</span></span></div>
+    </div>
+
+    <p>Down on the ground, the domestic season is paused mid-argument. Ten games into the Premier League, <a href="https://www.withinnigeria.com/2026/11/09/premier-league-table-after-10-games-arsenal-top-on-27-points-brighton-second-as-man-united-fall-into-the-relegation-zone/">Arsenal sit five points clear</a>; eleven into Serie A, Juventus are becalmed in mid-table. Neither table has moved since the break, and neither tells you much about the round now under way — these are the starting positions for the weekend, not its finish.</p>
+
+    <div class="mx-shelf">
+      <div class="mx-scorecard" data-mx-event="ledger" data-table-kind="league">
+        <h4 class="mx-scorecard__title">Premier League · The table into Matchweek 12</h4>
+        <table>
+          <tr class="is-lead"><td class="mx-scorecard__pos">01</td><td>ARSENAL</td><td class="mx-scorecard__gap">27 PTS</td></tr>
+          <tr><td class="mx-scorecard__pos">02</td><td>BRIGHTON</td><td class="mx-scorecard__gap">−5</td></tr>
+          <tr><td class="mx-scorecard__pos">18</td><td>MAN UTD</td><td class="mx-scorecard__gap">DROP</td></tr>
+        </table>
+      </div>
+      <div class="mx-scorecard" data-mx-event="ledger" data-table-kind="league">
+        <h4 class="mx-scorecard__title">Serie A · After Matchday 11 <span class="mono">(order approx.)</span></h4>
+        <table>
+          <tr class="is-lead"><td class="mx-scorecard__pos">01</td><td>INTER</td><td class="mx-scorecard__gap">LEADERS</td></tr>
+          <tr><td class="mx-scorecard__pos">~7</td><td>JUVENTUS</td><td class="mx-scorecard__gap">MID</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div data-mx-event="figure" class="plate-img" data-shows="event_photo" data-capture-year="2026" data-licence="PRESS-KIT-EDITORIAL" data-allows-derivatives="false">
+      <img src="/assets/cached/9ab50ea91957.jpg" alt="The Allianz Stadium in Turin, home of Juventus, viewed across the pitch" loading="lazy">
+      <div class="plate-cap"><span class="mono fig">FIG.</span><span class="txt">The Allianz Stadium, Turin, pictured in 2026. Juventus host Venezia here this weekend — the simplest brief in the band: climb.<span class="credit">Juventus FC press · editorial use</span></span></div>
+    </div>
+
+    <p>For the reader's club the weekend's business is plain. <a href="https://www.juventus.com/en/news/articles/dates-and-times-up-until-serie-a-matchday-12-confirmed">Juventus host Venezia at the Allianz Stadium</a>, one fixture in a full Matchday 12, looking to haul themselves up the mid-table. In England, <a href="https://www.footballwebpages.co.uk/premier-league/fixtures-results/november">Arsenal's lead faces its test at Newcastle, and Liverpool meet Manchester United</a> with United still in the bottom three. All of it is on the calendar; none of it is on the scoreboard — yet. The board, next Sunday, will read differently.</p>
+  </section>
+
+  <div class="band" data-band="pixel_byte">
+    <div class="bandhead">
+      <span class="mono code">BAND 07 — <b>PIXEL &amp; BYTE</b></span>
+      <span class="mono runtime">GAMING</span>
+    </div>
+  </div>
+  <section class="round">
+
+    <p class="lead"><span class="drop">The launch after the launch</span> — before the biggest game in history could arrive, the thing it runs on fell over. Grand Theft Auto VI went live at midnight on 19 November; the first casualty was the network it needed to get there. What follows isn't the cultural reckoning — it's the operational one: what broke, where it ran, and what the numbers look like once you read them as plain data rather than a milestone.</p>
+
+    <ul class="items">
+      <li>
+        <span class="freq">106.4</span>
+        <div>
+          <h3>The servers buckled first</h3>
+          <p>Hours before the midnight unlock on 18 November, Sony's <a href="https://newsweek.com/playstation-users-report-access-issues-hours-before-gta-vi-launch-12736310">PlayStation Network buckled</a> — Downdetector logged US reports peaking near 10,000 and UK reports near 6,000 as sign-in, the store and account services wobbled under the pre-load crush. The timing was almost too on-the-nose: a decade-defining release and the platform couldn't keep the lights on the evening before. It cleared in time, but there was a second gate behind it — PS5 owners found a mandatory system update standing between them and the title screen, the kind of day-one friction that turns a countdown into a progress bar. <b>Launch-night weather.</b></p>
+        </div>
+      </li>
+      <li>
+        <span class="freq">110.8</span>
+        <div>
+          <h3>Two consoles, no exceptions</h3>
+          <p>The hard facts of the rollout are narrower than the hype: GTA VI shipped on <a href="https://www.techpowerup.com/354998/gta-6-review-roundup-99-on-metacritic-and-118-perfect-scores">PlayStation 5 and Xbox Series X|S only</a> — no PC build, no Switch 2 version, both still unannounced. The sales, read coldly: an estimated <a href="https://esports.gg/news/grand-theft-auto-6/how-much-money-has-gta-6-made-so-far-revenue-hits-1-84-billion-on-release-day/">$1.84 billion and around 19 million copies</a> by release day on Sensor Tower's reckoning, with PlayStation carrying roughly three-quarters of early sales. Take-Two hasn't confirmed a figure, so treat the totals as estimates rather than gospel — but even the conservative reads put it past anything the medium has done in a single opening.</p>
+          <div data-mx-event="figure" class="plate-img" data-shows="in_engine" data-capture-year="2025"
+               data-licence="PRESS-KIT-EDITORIAL" data-allows-derivatives="false">
+            <img src="/assets/cached/7f9067514b9e.png" alt="In-engine screenshot from Grand Theft Auto VI — a sun-bleached Leonida street scene recalling Vice City, rendered on current-generation hardware" loading="lazy">
+            <div class="plate-cap"><span class="mono fig">FIG.</span><span class="txt">Leonida, rendered: an in-engine look at the world that pulled an estimated 19 million buyers in days (press still, 2025).<span class="credit">Still: Rockstar Games · editorial use</span></span></div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="freq">113.5</span>
+        <div>
+          <h3>For the other machine in the house</h3>
+          <p>If the big one skipped the Switch 2, early December doesn't: <a href="https://www.videogameschronicle.com/news/new-game-release-dates/">Dragon Quest Monsters: The Withered World and Xenoblade Chronicles 3 — Switch 2 Edition</a> both land on 3 December, the latter a native upgrade of one of the system's deepest RPGs. Neither is going to out-shout a $1.8-billion week, and neither is trying to. With one console stuck downloading a mandatory patch and the other quietly stacking a December slate, this is a fortnight to pick a lane — the headline act, or the backlog that was always going to wait for it. <b>Both machines earn their keep.</b></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="band" data-band="screen_sound">
+    <div class="bandhead">
+      <span class="mono code">BAND 08 — <b>SCREEN &amp; SOUND</b></span>
+      <span class="mono runtime">WATCH &amp; LISTEN · + RELEASE RADAR</span>
+    </div>
+  </div>
+  <section class="round">
+
+    <div class="with-rail">
+      <ul class="items" style="margin-top:0;">
+        <li>
+          <span class="freq">106.0</span>
+          <div>
+            <h3>The Haymitch prequel opens the winter run</h3>
+            <p>The winter blockbuster season has its first tentpole, and the franchise that keeps finding new life does it the way it always does — by going back into the arena. The Hunger Games: Sunrise on the Reaping, Lionsgate's prequel built around a young Haymitch Abernathy, reached cinemas on 20 November, the opening shot of the season's run to the holidays. It is the fifth Panem film and the second to mine the saga's past rather than its future, the Katniss trilogy now far enough behind that the series can treat its own backstory as fresh territory. Around it, the December streaming slate fills in: Only Murders in the Building returns for a sixth season on 8 December, Percy Jackson and the Olympians runs its third season out to a finale on 11 December, and Netflix's new Pride and Prejudice adaptation lands on 3 December — a month that leans comfortably toward returning favourites and familiar stories retold. The multiplex opens the run; the sofa carries it. <a href="https://www.boxofficemojo.com/calendar/2026-11-20/">Opening this week</a> · <a href="https://www.tvinsider.com/1304375/december-2026-streaming-guide-netflix-hulu-paramount-more/">December's streaming guide</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="freq">98.7</span>
+          <div>
+            <h3>A debut worth bookmarking early</h3>
+            <p>Away from the screen, a first record worth filing now. Still Ruins, an Oakland synthpop act, announced their debut album Through The Glass on 17 November and set it running with the single 'Armor of Mourning' — a moody, keyboard-forward opening salvo in the shadowed, electronic register that sits a step sideways from the week's bigger noise. <b>One to watch.</b> <a href="https://stereogum.com/2518427/still-ruins-announce-debut-album-through-the-glass-hear-armor-of-mourning/music">Hear the single</a>.</p>
+          </div>
+        </li>
+      </ul>
+
+      <aside class="rail" data-role="release-radar" aria-label="Release Radar">
+        <div class="rail__label">
+          <span class="mono t">RELEASE RADAR</span>
+          <span class="mono">DATED</span>
+        </div>
+        <div class="rail-item">
+          <span class="when">ANNOUNCED · 17 NOV</span>
+          <span class="what"><b>Still Ruins — Through The Glass</b><i>music · debut synthpop LP; single out</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">OUT · 19 NOV</span>
+          <span class="what"><b>Grand Theft Auto VI</b><i>game · PS5/Xbox; 99 Metacritic</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">OUT · 20 NOV</span>
+          <span class="what"><b>The Hunger Games: Sunrise on the Reaping</b><i>film · Lionsgate; Haymitch prequel</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 26 NOV</span>
+          <span class="what"><b>The Hunting Wives — Season 2</b><i>tv · Netflix</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 2 DEC</span>
+          <span class="what"><b>Bad Monkey — Season 2</b><i>tv · Apple TV</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 3 DEC</span>
+          <span class="what"><b>Pride and Prejudice</b><i>tv · Netflix adaptation</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 3 DEC</span>
+          <span class="what"><b>Dragon Quest Monsters: The Withered World</b><i>game · PC/PS5/Xbox/Switch/Switch 2</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 3 DEC</span>
+          <span class="what"><b>Xenoblade Chronicles 3 — Switch 2 Edition</b><i>game · Switch 2 upgrade</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 4 DEC</span>
+          <span class="what"><b>Godzilla Minus Zero</b><i>film · wide release</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 8 DEC</span>
+          <span class="what"><b>Only Murders in the Building — Season 6</b><i>tv · Hulu/Disney+</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 8 DEC</span>
+          <span class="what"><b>The Fires of December — Brandon Sanderson</b><i>book · Tor; new Cosmere standalone</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 11 DEC</span>
+          <span class="what"><b>Percy Jackson and the Olympians — S3 finale</b><i>tv · Disney+; weekly to finale</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 23 DEC</span>
+          <span class="what"><b>Disney Twisted-Wonderland: The Animation</b><i>tv · Disney+</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">SOON · 29 DEC</span>
+          <span class="what"><b>Heroes and Romance — Sara Raasch</b><i>book · Bramble; contemporary romantasy</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">LEAVING · 31 DEC</span>
+          <span class="what"><b>LEGO 75192 Millennium Falcon (UCS)</b><i>lego · retiring end 2026; last chance</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">LEAVING · 31 DEC</span>
+          <span class="what"><b>LEGO 76294 X-Men: The X-Mansion</b><i>lego · retiring December 2026</i></span>
+        </div>
+        <div class="rail-item">
+          <span class="when">2026-27 · TBC</span>
+          <span class="what"><b>The Duskbloods</b><i>game · FromSoftware; Switch 2 exclusive</i></span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="band" data-band="bookmark">
+    <div class="bandhead">
+      <span class="mono code">BAND 09 — <b>BOOKMARK</b></span>
+      <span class="mono runtime">BOOKS · ON THE NIGHTSTAND</span>
+    </div>
+  </div>
+  <section class="round">
+    <ul class="picks">
+      <li>
+        <span class="spine" aria-hidden="true"></span>
+        <div>
+          <h3>The Fires of December</h3>
+          <p class="meta">Fantasy · Cosmere standalone · out 8 December</p>
+          <p>Brandon Sanderson's next Cosmere book publishes on 8 December from Tor, and a standalone is the right weight for the dark end of the year — no fourteen-volume on-ramp, no re-read to remember who is who, just one self-contained story engineered with the hard-magic precision that is the whole appeal. It is the expected pick and it earns the slot: the only genuinely new entry in the shared universe on the near horizon, and a clean one to line up now for the long run between the solstice and the new year. <a href="https://www.barnesandnoble.com/w/the-fires-of-december-brandon-sanderson/1149471685">Pre-order is live at Barnes &amp; Noble.</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="spine" aria-hidden="true"></span>
+        <div>
+          <h3>Heroes and Romance</h3>
+          <p class="meta">Romantasy · contemporary · out 29 December</p>
+          <p>A step off the epic-fantasy shelf without quite leaving its gravity. Sara Raasch's <em>Heroes and Romance</em> arrives 29 December from Bramble, trading secondary-world doorstops for contemporary romantasy — lighter, faster, driven by character rather than lore, the kind of book that resets the palate between two big series instead of demanding another month of commitment. Raasch has range, and here she is working in a register built for momentum, not world-building homework. Think of it as the counterweight on the nightstand: the one that closes the gap a Cosmere brick opens up. Flagged in Fangirlish's <a href="https://fangirlish.com/2026/11/11/the-8-best-fantasy-books-of-december-2026/">best fantasy books of December</a>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="spine" aria-hidden="true"></span>
+        <div>
+          <h3>Between Heaven and Hell</h3>
+          <p class="meta">Philosophy · dialogue · first published 1982</p>
+          <p>The wildcard, and the oldest book on the rail by four decades. Peter Kreeft's slim 1982 dialogue stages an afterlife argument between three men who died within hours of one another on 22 November 1963 — John F. Kennedy, C. S. Lewis and Aldous Huxley. Kreeft reads them as emblems of three twentieth-century creeds: Camelot's secular optimism, Narnia's Christian hope, and the engineered dystopia of <em>Brave New World</em>. It is philosophy worn lightly, a debate that resolves in a single sitting, and — sixty-three years on from that afternoon in Dallas — an unexpectedly fresh way back into all three minds at once. <a href="https://www.thegospelcoalition.org/blogs/evangelical-history/the-death-of-narnia-camelot-and-the-brave-new-world-a-timeline-of-11-22-63/">The Gospel Coalition lays out the coincidence.</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="band" data-band="this_week_in_history">
+    <div class="bandhead">
+      <span class="mono code">BAND 10 — <b>THIS WEEK IN HISTORY</b></span>
+      <span class="mono runtime">HISTORY · DATED</span>
+    </div>
+  </div>
+  <section class="round">
+    <p class="lead"><span class="drop">On 22 November 1963 — sixty-three years ago today — three of the twentieth century's most influential men died within hours of one another, and the news carried only one of them.</span> A president was shot in an open car in Dallas; an Oxford don slipped away quietly at home; a novelist died in a bedroom in the Hollywood Hills. The assassination swallowed the other two whole. By the time the morning papers were set, there was room for one story and only one, and the deaths of C. S. Lewis and Aldous Huxley went out as footnotes to a catastrophe.</p>
+
+    <div data-mx-event="figure" class="plate-img lead" data-shows="event_photo" data-capture-year="1963" data-licence="PUBLIC-DOMAIN" data-allows-derivatives="true">
+      <img src="/assets/cached/b1aab659761d.jpg" alt="The presidential motorcade moving through Dallas on 22 November 1963, the open-top limousine flanked by motorcycle outriders and lined crowds minutes before the shooting" loading="lazy">
+      <div class="plate-cap">
+        <span class="mono fig">FIG.</span>
+        <span class="txt">The motorcade in Dallas, 22 November 1963 — minutes before the shots that would define the day and bury two other deaths with it.<span class="credit">LIBRARY OF CONGRESS · VICTOR HUGO KING · PUBLIC DOMAIN</span></span>
+      </div>
+    </div>
+
+    <p>John F. Kennedy was forty-six, barely a thousand days into the presidency, and his death arrived as a rupture rather than an ending. The young president shot down at the height of promise became the century's great what-if — a myth his widow was already shaping, within the week, as Camelot: a brief, bright reign cut off before it could disappoint. Whatever the real record of those thousand days, the assassination froze Kennedy as the embodiment of a certain secular optimism, the sense that history was going somewhere better and that the right men could steer it there. The grief was so total that it left no oxygen for anyone else who happened to die that Friday.</p>
+
+    <p>Two of them had. In a house in Oxford, C. S. Lewis died about an hour before the shots in Dallas, aged sixty-four, his heart finally giving out after a long decline. To most of the world he was the Christian apologist of <em>Mere Christianity</em> and the broadcast talks that had made him a household voice in wartime Britain; to a great many more, then and since, he was simply the man who built Narnia — the wardrobe, the lion, the seven books that have never been out of print and have sold in their hundreds of millions. His work carried the opposite of Kennedy's creed: not that progress would save us, but that the world is a shadow of something older and truer, reached by faith rather than by engineering.</p>
+
+    <p>And in Los Angeles, hours later, Aldous Huxley died of cancer at sixty-nine. He had written essays, travel books and a shelf of novels, but one book outran them all: <em>Brave New World</em>, the vision of a future that controls its people not with jackboots but with comfort, pleasure and chemistry — a dystopia you are conditioned to enjoy. Where Lewis distrusted the modern faith in technique on spiritual grounds, Huxley distrusted it on human ones, and the later twentieth century kept proving him the more prophetic of the two. His death, like Lewis's, passed almost unremarked.</p>
+
+    <p>The coincidence was too neat to stay buried. In 1982 the philosopher Peter Kreeft made a small book of it — <em>Between Heaven and Hell</em> — imagining the three men meeting just beyond death and arguing out what their lives had meant. Kreeft read them as three competing visions of the century that produced them: Kennedy for the humanist faith that the world can be perfected from within, Lewis for the Christian hope that it is redeemed from without, Huxley for the warning that our cleverness is exactly what will undo us. It is a tidy frame, perhaps too tidy — but the three deaths on one November afternoon genuinely did carry three futures, and only one of them made the front page.</p>
+
+    <div class="mx-ledger" data-mx-event="ledger">
+      <div class="mx-ledger__caption">22 November 1963 · Three Deaths, One Afternoon</div>
+      <div class="mx-ledger__row"><span class="mx-ledger__date">DALLAS</span><span class="mx-ledger__match"><b>John F. Kennedy</b>, 46 — assassinated in the motorcade; the century's great what-if</span><span class="mx-ledger__result">CAMELOT</span></div>
+      <div class="mx-ledger__row"><span class="mx-ledger__date">OXFORD</span><span class="mx-ledger__match"><b>C. S. Lewis</b>, 64 — the maker of Narnia, died quietly at home</span><span class="mx-ledger__result">NARNIA</span></div>
+      <div class="mx-ledger__row"><span class="mx-ledger__date">LOS ANGELES</span><span class="mx-ledger__match"><b>Aldous Huxley</b>, 69 — author of <em>Brave New World</em>, gone by nightfall</span><span class="mx-ledger__result">DYSTOPIA</span></div>
+    </div>
+  </section>
+
+  <div class="band" data-band="the_desk">
+    <div class="bandhead">
+      <span class="mono code">BAND 11 — <b>THE DESK</b></span>
+      <span class="mono runtime">SERVICE</span>
+    </div>
+  </div>
+  <section class="round" data-role="desk">
+    <div class="desk">
+      <div class="deskcol" data-desk-column>
+        <h3>The Ledger</h3>
+        <span class="mono sub">MONEY · MORTGAGE RATES</span>
+        <div class="mx-scorecard deskcol__card" data-mx-event="ledger" data-table-kind="finance">
+          <h4 class="mx-scorecard__title">The Reversion Trap · As of 22 Nov</h4>
+          <table>
+            <tr class="is-lead"><td>BoE Bank Rate</td><td class="mx-scorecard__gap">4.00%</td></tr>
+            <tr><td>Nationwide SMR, to 30 Nov</td><td class="mx-scorecard__gap">6.49%</td></tr>
+            <tr><td>Nationwide SMR, from 1 Dec</td><td class="mx-scorecard__gap">6.74%</td></tr>
+            <tr><td>Next MPC decision</td><td class="mx-scorecard__gap">17 DEC</td></tr>
+          </table>
+        </div>
+        <p>The Bank of England raised Bank Rate to <b>4.00%</b> on 5 November, and the knock-on is now scheduled. Nationwide's Standard Mortgage Rate — the reversion rate you roll onto when a fixed deal ends and do nothing — climbs from 6.49% to <b>6.74%</b> on 1 December, with existing tracker customers taking the same 0.25-point rise on the same day. Read the card top to bottom: the Bank Rate is the number everything else is priced off, and the SMR sits almost three points above it. That spread is not a market quirk. It is the premium a lender charges for a borrower who has stopped shopping.</p>
+        <p>The trap is that nobody chooses the standard rate — you land on it, quietly, the month a fix lapses, and it is the most expensive way to hold a mortgage there is. Because this rise is a mechanical pass-through of a hike that has already happened, there is no announcement left to wait for: the 1 December increase is locked. The only live question on the calendar is the Bank's final 2026 decision on 17 December, the first real read on whether the Burnham government's post-Budget inflation path pushes the Monetary Policy Committee hawkish into next year. That is the date to watch — but it changes nothing about the reversion rate you may be sitting on right now.</p>
+        <div class="pin">
+          <div class="pinlbl mono">DO THIS WEEK · <b>THE LEDGER</b></div>
+          <p class="act">Check today whether you're on a lender's standard or reversion rate — 6.74% at Nationwide from 1 December — rather than a fix or tracker; if you are, get a new deal quoted and started this week, and diarise the Bank's 17 December call.</p>
+          <p class="why">The standard rate is the default you drift onto, not a deal anyone picked, and it's rising again on 1 Dec while arranged deals sit well below it. There's no rate decision to wait on for the SMR move — the cost of inertia is the gap, and it's avoidable the moment you act.</p>
+        </div>
+      </div>
+
+
+      <div class="deskcol" data-desk-column>
+        <h3>The Session</h3>
+        <span class="mono sub">FITNESS · BLOCK 3, HYPERTROPHY</span>
+        <p>Block 3 is the rebuild: a hypertrophy block run at maintenance-to-slight-surplus calories, where recovery is on your side and the job is to put volume back on. That last word is the whole brief. The lever that drives muscle growth here is not load on any single set but <b>total hard sets per muscle group per week</b> — so in a block like this one you add sets before you add weight. Chasing a heavier top set is the wrong instinct in a surplus; the right one is accumulating more quality work across the week than a cut would ever let you recover from.</p>
+        <p>Two qualifiers keep that volume productive rather than just tiring. First, leave something in the tank on most sets — stop roughly <b>1–3 reps short of failure</b> so the fatigue you bank is the kind that grows tissue, not the junk fatigue that eats into the next session. Grinding every set to failure feels like effort but caps the sets you can actually do. Second, <b>ramp the volume</b> — add a set or two per muscle per week rather than jumping to your ceiling in week one. A surplus widens the recovery budget, but it doesn't make week one the week to spend all of it; the point of a rebuild is a gradient, not a spike.</p>
+        <div class="pin">
+          <div class="pinlbl mono">DO THIS WEEK · <b>THE SESSION</b></div>
+          <p class="act">Pick the one or two muscle groups you most want to rebuild, add a single hard set to each of their sessions this week — stopping 1–2 reps short of failure — and log it so next week starts from a known number.</p>
+          <p class="why">In a maintenance/surplus hypertrophy block the growth lever is weekly hard-set volume, ramped gradually; one logged set added on purpose beats a heavier top set you can't recover from, and the log is what turns a good week into a progression.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="wave wave--ink" aria-hidden="true" style="margin-top:26px;color:var(--signal);">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H60 l6 -10 6 20 6 -20 6 20 6 -20 6 10 H160 l5 -8 5 16 5 -16 5 16 5 -8 H280 l7 -12 7 24 7 -24 7 24 7 -12 H420 l4 -6 4 12 4 -12 4 12 4 -6 H540 l6 -11 6 22 6 -22 6 22 6 -11 H680 l5 -7 5 14 5 -14 5 14 5 -7 H800" fill="none" stroke="currentColor" stroke-width="2.0"/>
+    </svg>
+  </div>
+
+  <!-- MOVEMENT IV · THE CLOSE -->
+  <div class="movement" data-movement="close">
+    <div class="movement__rule">
+      <span class="movement__no">IV</span>
+      <span class="movement__name">The Close</span>
+      <span class="mono movement__meta">THREADS · RABBIT HOLE · RADAR</span>
+    </div>
+  </div>
+
+  <div class="band" data-band="the_threads">
+    <div class="bandhead">
+      <span class="mono code">BAND 12 — <b>THE THREADS</b></span>
+      <span class="mono runtime">PREVIOUSLY ON · STILL RUNNING</span>
+    </div>
+  </div>
+  <section>
+
+    <div class="threads">
+      <div class="thread">
+        <span class="ep">SAGA · THE GULF</span>
+        <div>
+          <h3>No way back</h3>
+          <p class="prev">Previously: after a loud autumn the Gulf had gone quieter — cargoes rerouting, the headlines thinning, the war settling into the background noise.</p>
+          <p>This week it got its verdict. On 19 November the IEA called the conflict the largest disruption to global oil and gas trade in history — some 2.8 billion barrels of crude and 60 billion cubic metres of gas lost from the Gulf, against roughly a billion barrels across the whole 1978–79 revolution. The calm was deceptive: Gulf crude has clawed its way back to about 13.9 million barrels a day, over three-quarters of the pre-war flow, carried on ship-to-ship transfers and the long way round — and yet tankers were on fire again in the Strait of Hormuz in November. <b>Next:</b> whether any channel reopens, or the squeeze quietly hardens into the new normal.</p>
+          <figure class="mx-quote" data-mx-event="quote">
+            <blockquote>No credible pathway.</blockquote>
+            <figcaption>— <b>Fatih Birol</b> · IEA executive director, on any route back to the pre-war energy market</figcaption>
+          </figure>
+          <div data-mx-event="figure" class="plate-img" style="margin:22px 0 6px;max-width:580px;" data-shows="map" data-capture-year="2004" data-licence="PUBLIC-DOMAIN" data-allows-derivatives="true">
+            <img src="/assets/cached/e5e95fd4612f.jpg" alt="A labelled map of the Strait of Hormuz, the narrow sea passage between Iran to the north and the Musandam Peninsula of Oman to the south, linking the Persian Gulf to the Gulf of Oman" loading="lazy">
+            <div class="plate-cap">
+              <span class="mono fig">FIG.</span>
+              <span class="txt">The Strait of Hormuz on a 2004 US government chart — the choke-point where the tankers burned, and through which the clawed-back Gulf exports still have to pass.<span class="credit">U.S. Govt / Perry-Castañeda Library · public domain · via Wikimedia Commons</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="thread">
+        <span class="ep">SAGA · WESTMINSTER</span>
+        <div>
+          <h3>The Budget banked, the Bank in charge</h3>
+          <p class="prev">Previously: Healey's first Autumn Budget was delivered on 28 October; the politics moved on, and what it set in motion now lands on household balance sheets.</p>
+          <p>On 5 November the Bank of England raised Bank Rate a quarter-point to 4.00%, and the feed-through is dated. Nationwide's Standard Mortgage Rate climbs from 6.49% to 6.74% on 1 December, with its tracker customers taking the same 0.25-point rise the same day — the bill for the hike arriving on real statements before the year is out. <b>Next:</b> the Bank's final call of 2026, due mid-December — the first read on whether the post-Budget inflation path turns it hawkish into the new year.</p>
+        </div>
+      </div>
+      <div class="thread">
+        <span class="ep">SAGA · WASHINGTON</span>
+        <div>
+          <h3>After the sweep</h3>
+          <p class="prev">Previously: the Democrats took both chambers of Congress in the 3 November midterms — the backdrop against which everything since has played out.</p>
+          <p>The first big set-piece came on the world stage, not the House floor. On 19 November Trump, Xi and Putin held the first-ever trilateral of the three — about ninety minutes at Shenzhen that produced a nuclear-risk dialogue and roughly $30bn in US–China tariff cuts, but nothing on Taiwan or Ukraine. At home the ledger ran the other way: on 17 November the United States lost the measles-elimination status it had held since 2000, with 5,182 recorded cases and six deaths now sitting under RFK Jr's health department. <b>Next:</b> the first real test of whether a hostile Congress can reach an administration that keeps its loudest moves abroad.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-ledger" data-mx-event="ledger" data-role="demoted-lead">
+      <div class="mx-ledger__caption">Off the cover · Burnham's Budget, three weeks on</div>
+      <div class="mx-ledger__row"><span class="mx-ledger__date">MOVED</span><span class="mx-ledger__match"><b>The cash-ISA cap, scrapped</b> — Healey's headline U-turn, paired with a new 'starter ISA' and a three-point surcharge on the banks</span><span class="mx-ledger__result">DONE</span></div>
+      <div class="mx-ledger__row"><span class="mx-ledger__date">HELD</span><span class="mx-ledger__match"><b>Income tax, NI and VAT</b> — left untouched, with OBR headroom trimmed to about £15bn from the £23.6bn of March</span><span class="mx-ledger__result">STEADY</span></div>
+      <div class="mx-ledger__row"><span class="mx-ledger__date">WAITS ON</span><span class="mx-ledger__match"><b>'Rewiring the State'</b> — business-rates retention from April 2027, a mayoral income-tax share from 2028; the machinery is written, not yet running</span><span class="mx-ledger__result">2027→</span></div>
+    </div>
+  </section>
+
+  <div class="band" data-band="rabbit_hole">
+    <div class="bandhead">
+      <span class="mono code">BAND 13 — <b>DOWN THE RABBIT HOLE</b></span>
+      <span class="mono runtime">CURIOSITY · SIGNAL FAINT, FOLLOW IT</span>
+    </div>
+  </div>
+  <section>
+    <div class="rabbit">
+      <span class="mono lbl">FROM THIS WEEK'S QUIET SKY → TUMBLE INTO</span>
+      <div class="chain">
+        <div class="node">
+          <span class="mono cap">WHAT YOU SAW THIS WEEK</span>
+          <span class="nm serif">A dozen Leonids an hour, Moon-washed</span>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">
+          <span class="mono cap">TUMBLE INTO</span>
+          <span class="nm serif">The night the stars fell</span>
+        </div>
+      </div>
+
+      <div class="mx-ledger" data-mx-event="ledger">
+        <div class="mx-ledger__caption">The 33-Year Clock · Comet 55P/Tempel–Tuttle</div>
+        <div class="mx-ledger__row"><span class="mx-ledger__date">1833</span><span class="mx-ledger__match">tens of thousands an hour over North America — <b>"the night the stars fell"</b></span><span class="mx-ledger__result">STORM</span></div>
+        <div class="mx-ledger__row"><span class="mx-ledger__date">the engine</span><span class="mx-ledger__match">the comet laps the Sun every ~33 years, re-seeding a dense river of grit</span><span class="mx-ledger__result">why it storms</span></div>
+        <div class="mx-ledger__row"><span class="mx-ledger__date">1966</span><span class="mx-ledger__match">up to <b>40 a second</b> over the American Southwest — roughly 144,000 an hour</span><span class="mx-ledger__result">STORM</span></div>
+        <div class="mx-ledger__row"><span class="mx-ledger__date">2026</span><span class="mx-ledger__match">thin old debris, a first-quarter Moon — about a dozen an hour</span><span class="mx-ledger__result">ZHR ~10-15</span></div>
+      </div>
+
+      <p>This week's Leonids were a polite affair. The shower ran its usual window — roughly the first week of November to the thirtieth — and peaked overnight on the 17th into the 18th at about ten to fifteen meteors an hour, with a first-quarter Moon bleaching out the faint ones until it set near midnight. The radiant, the point the streaks all seem to flee from, sat in the sickle of Leo, climbing into view in the small hours. Ordinary. Which is exactly the thing worth knowing about the Leonids: they have the most spectacular rap sheet of any shower in the sky, and every thirty-odd years they do not trickle. They storm.</p>
+
+      <p>The legendary case is 1833. On a single November night the sky over North America did something that left ordinary people reaching for the language of the apocalypse — meteors falling not in the ones and twos of a good shower but in the tens of thousands an hour, a steady silent rain of light from one corner of the heavens. It entered American folk memory as "the night the stars fell," a date people measured other events against for the rest of the century. It also tipped stargazing into science. Watchers noticed that every streak could be traced back to the same fixed point among the stars of Leo, and that the point drifted with the constellation across the night rather than staying put overhead — proof the meteors were arriving from beyond the atmosphere, not boiling up out of the weather. The modern study of meteors effectively begins on that night.</p>
+
+      <p>Why thirty-three years? Because the debris belongs to a single object: comet 55P/Tempel–Tuttle, which loops the Sun once roughly every thirty-three years and lays down a fresh, dense trail of dust and grit with each pass. Earth ploughs through the Leonid stream every mid-November without fail, but most crossings catch only thin, old, spread-out material — a handful of meteors, the quiet years. Only when our orbit threads the thickest, freshest ribbon, laid down near the comet's recent return, does the drizzle become a downpour. 1833 and 1966 were those crossings.</p>
+
+      <p>And 1966 proved the clock still kept time. For a few astonishing minutes before dawn, observers in the American Southwest watched the Leonids arrive at up to forty a second — call it 144,000 an hour — as the Earth drove straight through the heart of the comet's debris. Blink and you missed a dozen. Most years, including this one, we simply miss the dense band and get the thin stuff, which is why 2026 asked for patience and a dark pre-dawn sky rather than rewarding a glance. So when you tip your head back at a modest dozen-an-hour shower, you are watching a sky in its lean decades — one that, a few times a century, forgets its manners entirely and empties itself over your head.</p>
+    </div>
+  </section>
+
+  <div class="band" data-band="on_the_radar">
+    <div class="bandhead">
+      <span class="mono code">BAND 14 — <b>ON THE RADAR</b></span>
+      <span class="mono runtime">FORWARD CALENDAR · WHAT&#x27;S COMING</span>
+    </div>
+  </div>
+  <section>
+<ul class="radar" data-mx-event="ledger">
+  <li data-resolves-loop="loop_2026-11-22_las-vegas-gp">
+    <span class="date">SUN · 22 NOV</span>
+    <span class="ev"><b><a href="https://www.formula1.com/en/latest/article/what-time-is-the-formula-1-2026-las-vegas-grand-prix-and-how-can-i-watch-it.5klYngWOQMjROxZ3nEp5Pr">F1 Las Vegas Grand Prix</a></b> — lights out on the Strip at 04:00 GMT, overnight, as these pages are being set. Both titles are already decided — Antonelli the youngest champion ever, Mercedes the constructors' winners — so the race opens a settled-title victory lap through Vegas, Qatar and Abu Dhabi.</span>
+  </li>
+  <li data-resolves-loop="loop_2026-11-22_leagues-resume">
+    <span class="date">SUN · 22 NOV</span>
+    <span class="ev"><b><a href="https://www.footballwebpages.co.uk/premier-league/fixtures-results/november">Premier League MW12 &amp; Serie A MD12</a></b> — the first weekend back from the international break. Arsenal, five points clear at the top, travel to Newcastle on Saturday; Liverpool host Manchester United on Sunday (16:30 GMT) with the visitors in the drop zone; and at the Allianz Stadium in Turin, Juventus face Venezia as they look to climb out of mid-table.</span>
+  </li>
+  <li>
+    <span class="date">TUE · 24 NOV</span>
+    <span class="ev"><b><a href="https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures/">Champions League Matchday 5</a></b> — the league phase resumes across 24–25 Nov, Arsenal at home to Borussia Dortmund.</span>
+  </li>
+  <li>
+    <span class="date">FRI · 27 NOV</span>
+    <span class="ev"><b><a href="https://www.the-race.com/formula-1/what-time-is-f1s-2026-las-vegas-grand-prix-full-weekend-schedule/">F1 Qatar Grand Prix</a></b> — the Lusail round, scheduled 27–29 Nov, the penultimate stop of the season with the championships already settled.</span>
+  </li>
+  <li>
+    <span class="date">SUN · 29 NOV</span>
+    <span class="ev"><b><a href="https://aljazeera.com/news/2026/10/5/spanish-prime-minister-pedro-sanchez-announces-snap-election">Spain's snap general election</a></b> — Pedro Sánchez called the vote after Congress sank two housing decrees; polls point to a PP-led government leaning on Vox, so the shape of the government may well change hands.</span>
+  </li>
+  <li>
+    <span class="date">TUE · 1 DEC</span>
+    <span class="ev"><b><a href="https://www.nationwide.co.uk/mortgages/bank-of-england-base-rate-changes-and-your-mortgage">Nationwide's Standard Mortgage Rate rises to 6.74%</a></b> — up from 6.49%, the pass-through of the Bank's 5 November hike to 4.00%; existing tracker customers move 0.25 points the same day.</span>
+  </li>
+  <li>
+    <span class="date">THU · 17 DEC</span>
+    <span class="ev"><b><a href="https://www.nationwide.co.uk/mortgages/bank-of-england-base-rate-changes-and-your-mortgage">Bank of England's final 2026 rate decision</a></b> — the MPC's mid-December call, the first real read on whether the Burnham government's post-Budget path turns the Bank hawkish into 2027.</span>
+  </li>
+</ul>
+  </section>
+
+  <div class="band" data-band="do_this_week">
+    <div class="bandhead">
+      <span class="mono code">BAND 15 — <b>DO THIS WEEK</b></span>
+      <span class="mono runtime">THE ONE THING · PINNED</span>
+    </div>
+  </div>
+  <section>
+    <div class="closepin" data-resolves-loop="loop_2026-11-18_leonids">
+      <div class="pinlbl mono">THE STRONGEST ACTION · <b>PIN IT TO THE FRIDGE</b></div>
+      <p class="act">Get out after midnight this week, find Leo low in the east, and look up — no telescope, no app, nothing to set up.</p>
+      <p class="why">The Leonids peaked overnight on 17–18 November at a quiet ten to fifteen an hour — no storm this year, and a first-quarter Moon drowned the faint ones until it set around midnight. But the shower runs on for a few more nights yet, and the pre-dawn dark is the darkest you'll get. Dress warm, let your eyes adjust, and wait.</p>
+    </div>
+
+    <div data-mx-event="figure" class="plate-img" style="max-width:340px;margin:16px auto 8px;" data-shows="event_photo" data-capture-year="1998"
+         data-licence="COPYRIGHT-EDITORIAL" data-allows-derivatives="false">
+      <img src="/assets/cached/5b3d046edfd9.jpg" alt="A bright Leonid meteor streaking across a dark sky beside the star Sirius" loading="lazy">
+      <div class="plate-cap">
+        <span class="mono fig">FIG.</span>
+        <span class="txt">A Leonid blazing past Sirius in 1998 — the shower in its historic form.<span class="credit">WALLY PACHOLKA / NASA APOD · EDITORIAL USE</span></span>
+      </div>
+    </div>
+
+    <div class="mx-shelf" style="margin:16px 0 8px;">
+      <div class="mx-ticket" data-mx-event="ephemera">
+        <div class="mx-ticket__main">
+          <span class="mx-ticket__meta">The One Thing · Pin to the fridge</span>
+          <span class="mx-ticket__event">Catch the Leonids</span>
+          <span class="mx-ticket__meta mx-ticket__row"><span>When</span><span>After midnight</span></span>
+          <span class="mx-ticket__meta mx-ticket__row"><span>Where</span><span>East · Leo</span></span>
+          <span class="mx-ticket__meta mx-ticket__row"><span>Kit</span><span>None</span></span>
+        </div>
+        <div class="mx-ticket__stub"><div class="mx-stamp"><span>Do</span><b>THIS<br>WEEK</b><span>0 kit</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-band="colophon">
+    <div class="bandhead">
+      <span class="mono code">BAND 16 — <b>COLOPHON</b></span>
+      <span class="mono runtime">THE ISSUE, ACCOUNTED FOR</span>
+    </div>
+  </div>
+  <section>
+    <div class="endnumbers" data-mx-event="statband">
+      <div class="cell">
+        <span class="mono k">ISSUE IN NUMBERS</span>
+        <span class="v serif">No. <em>35</em> · 4 movements</span>
+      </div>
+      <div class="cell">
+        <span class="mono k">WORDS SET</span>
+        <span class="v serif">7,400 <em>words</em> · one sitting</span>
+      </div>
+      <div class="cell">
+        <span class="mono k">READING TIME</span>
+        <span class="v serif">33 <em>min</em> · with coffee</span>
+      </div>
+      <div class="cell">
+        <span class="mono k">IN THE FRAME</span>
+        <span class="v serif">10 <em>images</em> · all sourced</span>
+      </div>
+      <div class="cell">
+        <span class="mono k">A FACT</span>
+        <span class="v serif">A day on Venus outlasts its year — it turns so slowly that one rotation (<em>243 Earth days</em>) runs longer than its 225-day orbit</span>
+      </div>
+      <div class="cell">
+        <span class="mono k">NEXT WEEK · №036</span>
+        <span class="v serif">Another <em>Sunday</em>, composed</span>
+      </div>
+    </div>
+  </section>
+  <div class="wave wave--ink" aria-hidden="true" style="margin-top:30px;color:var(--signal);">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H40 l5 -9 5 18 5 -18 5 18 5 -9 H120 l7 -13 7 26 7 -26 7 26 7 -13 H260 l4 -6 4 12 4 -12 4 12 4 -6 H360 l6 -11 6 22 6 -22 6 22 6 -11 H500 l5 -8 5 16 5 -16 5 16 5 -8 H620 l7 -13 7 26 7 -26 7 26 7 -13 H800" fill="none" stroke="currentColor" stroke-width="2.0"/>
+    </svg>
+  </div>
+
+  <div class="colophon">
+    <span class="serif">The <em>Signal</em></span>
+    <span class="mono">END OF TRANSMISSION №035 · UNTIL NEXT SUNDAY</span>
+  </div>
+
+  <div class="signoff-line">
+  <div class="wave wave--blue" aria-hidden="true" style="max-width:200px;margin:0 auto;">
+    <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+      <path d="M0 13 H50 l6 -11 6 22 6 -22 6 22 6 -11 H160 l5 -9 5 18 5 -18 5 18 5 -9 H280 l7 -12 7 24 7 -24 7 24 7 -12 H420 l4 -7 4 14 4 -14 4 14 4 -7 H540 l6 -11 6 22 6 -22 6 22 6 -11 H680 l5 -8 5 16 5 -16 5 16 5 -8 H800" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+    <p class="big">Until next Sunday — the week will <em>keep</em>.</p>
+    <p class="mono stamp">SET IN INSTRUMENT SERIF, NEWSREADER &amp; JETBRAINS MONO · FILED 22 NOV 2026 · FOR ONE READER</p>
+  </div>
+
+</div>
+<script>
+/* The Signal — weekly (Transmission) JavaScript bundle.
+ *
+ * The weekly is a PAPER OBJECT: it renders complete and beautiful with
+ * JavaScript OFF (the paper-and-ink contract). No progress rails, no
+ * scroll-triggered reveals, no motion, no bead rail — the reference issue
+ * (docs/mockups/reference-issue-transmission.html) proves none are needed.
+ *
+ * The ONLY script the weekly ships is a defensive, invisible image-error
+ * fallback: if a fabricated or expired image URL fails to load, hide the
+ * broken <img> (and its caption/figure) so a bad asset never renders a
+ * broken-image icon. This is progressive enhancement — with JS off, a
+ * broken image is the browser's problem, not a layout break, because the
+ * Transmission layout never depends on an image being present.
+ */
+(function () {
+  document.addEventListener(
+    'error',
+    function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'IMG') return;
+      t.style.display = 'none';
+      var p = t.parentElement;
+      if (!p) return;
+      var next = t.nextElementSibling;
+      if (next && next.classList && next.classList.contains('plate-cap')) {
+        next.style.display = 'none';
+      }
+      if (p.classList && p.classList.contains('plate-img')) {
+        p.style.display = 'none';
+      }
+      if (p.tagName === 'FIGURE') {
+        p.style.display = 'none';
+      }
+    },
+    true
+  );
+})();
+
+/* mx-motion.js — WP-5 motion controller (Law 5). data-mx issues only; the
+   stitcher swaps it in for legacy script.js on the mx path. JS-off = 100%
+   content (initial-hidden CSS is gated on [data-mx-motion-ready], stamped
+   only here); reduced-motion → no-op (CSS gate is belt #2); IO reveals add
+   .is-in + data-mx-inview, stagger via --mx-i; no scroll-jacking; motion
+   attaches to furniture, never prose. */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement, rm = null;
+
+  function $$(sel, ctx) {
+    return Array.prototype.slice.call((ctx || d).querySelectorAll(sel));
+  }
+  function reduced() { return rm ? rm.matches : false; }
+
+  function init() {
+    var body = d.body;
+    if (!body || !body.hasAttribute('data-mx')) return;
+    var tier = body.getAttribute('data-motion');
+    if (tier !== 'tier0' && tier !== 'tier1' && tier !== 'tier2') return;
+    rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (reduced()) return;
+    if (rm && rm.addEventListener) {
+      rm.addEventListener('change', function (e) {
+        if (e.matches) root.removeAttribute('data-mx-motion-ready');
+      });
+    }
+    if (!('IntersectionObserver' in window)) return;
+
+    var CHROME = '.mx-mast, .mx-footer, .mx-colophon, nav';
+    var pending = [], scrollFns = [];
+
+    function reveal(el) {
+      el.classList.add('is-in');
+      el.setAttribute('data-mx-inview', '');
+      var i = pending.indexOf(el);
+      if (i >= 0) pending.splice(i, 1);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          reveal(entries[i].target);
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.04 });
+
+    function watch(el, cls) {
+      if (el.closest && el.closest(CHROME)) return;
+      if (cls) el.classList.add(cls);
+      pending.push(el);
+      io.observe(el);
+    }
+    function stagger(el) { /* index among animated siblings → CSS delay */
+      var p = el.parentNode;
+      if (p) { p.__mxn = p.__mxn || 0; el.style.setProperty('--mx-i', '' + p.__mxn++); }
+    }
+
+    if (tier === 'tier0') {
+      /* tier0: hairline draw-ins + ghost parallax ONLY */
+      $$('.mx-plate, .mx-actopen, .mx-pull, .mx-ledger, .mx-numbers, .mx-quote, .mx-sources')
+        .forEach(function (el) { watch(el, 'mx-draw'); });
+      var plates = $$('.mx-plate');
+      scrollFns.push(function (vh) {
+        for (var i = 0; i < plates.length; i++) {
+          var r = plates[i].getBoundingClientRect();
+          if (r.bottom < -120 || r.top > vh + 120) continue;
+          var p = ((vh / 2) - (r.top + r.height / 2)) / vh;
+          if (p > 1) p = 1; else if (p < -1) p = -1;
+          plates[i].style.setProperty('--mx-par', p.toFixed(3));
+        }
+      });
+    } else {
+      /* tier1/tier2: rise-on-scroll + object settles */
+      $$('.mx-card, .mx-ticket, .mx-coaster, .mx-note' + (tier === 'tier1' ? ', .mx-stamp' : ''))
+        .forEach(function (el) { stagger(el); watch(el, 'mx-settle'); });
+      $$('.mx-quote, .mx-pull, .mx-anchor, .mx-plate, .mx-actopen, .mx-zig__entry, .mx-chart')
+        .forEach(function (el) { stagger(el); watch(el, 'mx-rise'); });
+      if (tier === 'tier2') {
+        $$('.mx-stamp').forEach(function (el) { stagger(el); watch(el, 'mx-slam'); });
+      }
+      $$('.mx-sig-stamp-slam').forEach(function (el) { watch(el, 'mx-slam'); });
+      /* weekly signature: the radio dial's needle sweeps on band entry
+         (the CSS keys the sweep off .mx-sig-dial-sweep.is-in). Additive —
+         no other tier uses this hook. */
+      $$('.mx-sig-dial-sweep').forEach(function (el) { watch(el); });
+
+      /* sequences: rows tick in order */
+      [['.mx-ranked', '.mx-ranked__entry'],
+       ['.mx-scorecard', 'tr'],
+       ['.mx-numbers', '.mx-numbers__cell'],
+       ['.figures-frame', '.fig-row'],
+       ['.mx-cheat', '.mx-cheat__col'],
+       ['.mx-dontmiss', 'li'],
+       ['.mx-countdown', '.mx-countdown__cell'],
+       ['.mx-sig-rows-climb', 'tr, li, .mx-ranked__entry'],
+       ['.mx-sig-cols-reveal', '.mx-cheat__col, .mx-col']
+      ].forEach(function (pair) {
+        $$(pair[0]).forEach(function (c) {
+          if (c.classList.contains('mx-seq')) return;
+          var rows = $$(pair[1], c).filter(function (r) { return r.closest(pair[0]) === c; });
+          if (!rows.length) return;
+          for (var i = 0; i < rows.length; i++) {
+            rows[i].classList.add('mx-row');
+            rows[i].style.setProperty('--mx-i', String(i));
+          }
+          watch(c, 'mx-seq');
+        });
+      });
+      /* facts ledgers: dt+dd pairs share one index */
+      $$('.mx-ledger').forEach(function (c) {
+        var kids = $$('dl > dt, dl > dd', c), n = -1;
+        if (!kids.length) return;
+        for (var i = 0; i < kids.length; i++) {
+          if (kids[i].tagName === 'DT') n++;
+          kids[i].classList.add('mx-row');
+          kids[i].style.setProperty('--mx-i', String(Math.max(0, n)));
+        }
+        watch(c, 'mx-seq');
+      });
+
+      if (tier === 'tier2') {
+        /* act crossfade at transit seams (endpoint colors = act tokens) */
+        var seams = [];
+        $$('.mx-transit').forEach(function (t) {
+          function seamEl(host, dir) {
+            if (!host || !host.hasAttribute || !host.hasAttribute('data-act')) return null;
+            if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+            var s = d.createElement('div');
+            s.className = 'mx-seam mx-seam--' + dir;
+            s.setAttribute('aria-hidden', 'true');
+            host.appendChild(s);
+            return s;
+          }
+          seams.push({ t: t, a: seamEl(t.previousElementSibling, 'out'), b: seamEl(t.nextElementSibling, 'in') });
+        });
+        if (seams.length) {
+          scrollFns.push(function (vh) {
+            for (var i = 0; i < seams.length; i++) {
+              var r = seams[i].t.getBoundingClientRect();
+              var p = 1 - Math.abs(r.top + r.height / 2 - vh / 2) / (vh * 1.15);
+              if (p < 0) p = 0; else if (p > 1) p = 1;
+              var v = p.toFixed(3);
+              if (seams[i].a) seams[i].a.style.setProperty('--mx-seam', v);
+              if (seams[i].b) seams[i].b.style.setProperty('--mx-seam', v);
+            }
+          });
+        }
+        $$('.mx-countdown[data-mx-target]').forEach(bindCountdown);
+      }
+    }
+
+    /* activate: only now may CSS hold start states */
+    root.setAttribute('data-mx-motion-ready', '');
+
+    /* safety reveal: pending-but-on-screen can never stay blank */
+    scrollFns.push(function (vh) {
+      for (var i = pending.length - 1; i >= 0; i--) {
+        var r = pending[i].getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > 0) {
+          io.unobserve(pending[i]);
+          reveal(pending[i]);
+        }
+      }
+    });
+    var ticking = false;
+    function onScroll() {
+      if (ticking || reduced()) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var vh = window.innerHeight;
+        for (var i = 0; i < scrollFns.length; i++) scrollFns[i](vh);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    setTimeout(onScroll, 2500);
+  }
+
+  /* opt-in live countdown; numerals re-flip on change */
+  function bindCountdown(box) {
+    var target = Date.parse(box.getAttribute('data-mx-target'));
+    if (isNaN(target)) return;
+    var cells = {};
+    $$('[data-cd]', box).forEach(function (el) { cells[el.getAttribute('data-cd')] = el; });
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function set(el, v) {
+      if (!el || el.textContent === v) return;
+      el.textContent = v;
+      el.classList.remove('mx-flip-tick');
+      void el.offsetWidth;
+      el.classList.add('mx-flip-tick');
+    }
+    function tick() {
+      var ms = target - Date.now();
+      if (ms < 0) ms = 0;
+      var s = Math.floor(ms / 1000);
+      set(cells.days, pad(Math.floor(s / 86400)));
+      set(cells.hours, pad(Math.floor(s / 3600) % 24));
+      set(cells.mins, pad(Math.floor(s / 60) % 60));
+      set(cells.secs, pad(s % 60));
+      if (ms > 0 && !reduced()) setTimeout(tick, 1000);
+    }
+    tick();
+  }
+
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
